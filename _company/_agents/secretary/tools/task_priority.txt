@@ -1,0 +1,2 @@
+"ACTION: High-Value Package Conversion Funnel Implementation" 
+"TASK: Designer가 제작한 A/B 테스트 랜딩 페이지 비주얼을 코다리 에이전트가 기반으로 '고가치 패키지' 구매/결제 로직 및 가치 브릿지(Value Bridge) 구현을 최우선으로 진행합니다." 
