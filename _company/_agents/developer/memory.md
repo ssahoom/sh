@@ -174,3 +174,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-20] Designer가 제공한 'SI_Index_Edge_Case_QA_Guide.md'를 참조하여, 현재 구현된 SI Index 프로토타입 3종을 통합하고, 99% 통과율을 목표로 하는 통합 테스트 스위트를 실행하십시오. 모든 테스트 케이스 성공률과 버그 발생 시 MTTR 기록을 상세히 보고하십시오. → 산출물 sessions/2026-12-20T01-19/developer.md
 - [2026-12-20] Designer가 승인한 '최종 개선 브리프'에 따라 SI Index 컴포넌트에 Ease-Out Curve 및 펄스 애니메이션을 즉시 적용하십시오. 구현 시 '99% 예측 가능성'을 증명하는 논리적 흐름을 유지하고, 모든 안정성 테스트 스위트가 요구하는 가드 로직을 100% 준수하도록 검증하십시오. → 산출물 sessions/2026-12-20T01-49/developer.md
 - [2026-12-20] Designer가 확정한 썸네일 3종(T1, T2, T3)을 LandingPage.tsx에 완벽하게 통합하십시오. 통합 후, 시스템 안정성 및 데이터 무결성을 검증하는 통합 테스트 스위트를 즉시 재실행하고 그 결과를 보고하십시오. → 산출물 sessions/2026-12-20T02-19/developer.md
+- [2026-12-20] Designer가 확정한 'final_instagram_design_brief.md'를 참조하여, 컨셉 1, 2, 3의 인스타그램 A/B 테스트용 릴스/피드 프로토타입 Mockup 3종을 제작하십시오. 제작 완료 후, Mockup_QA_Checklist.md를 사용하여 디자인 규정 준수 여부와 시각적 전환 흐름(Chaos $ightarrow$ Clarity)에 대한 통합 테스트를 즉시 실행하고 그 결과를 보고하십시오. → 산출물 sessions/2026-12-20T05-32/developer.md
