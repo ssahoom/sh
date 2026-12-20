@@ -120,3 +120,4 @@ _Designer 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-19] 최종 확정된 디자인 시스템(Sage Green Glow, 4050대 주부 대상)을 기반으로, SI Index 컴포넌트가 0.0 또는 1.0에 근접하는 극단적 데이터 시나리오(Edge Case)와 데이터 오류 발생 시 필요한 인터랙션 및 시각적 피드백에 대한 상세 QA 디자인 가이드라인(`SI_Index_Edge_Case_QA_Guide.md`)을 작성하십시오. → 산출물 sessions/2026-12-19T20-49/designer.md
 - [2026-12-19] 최근 도출된 4050대 주부의 3가지 핵심 Pain Point와 '99% 예측 가능 비용'을 강조하는 Writer의 카피를 반영하여, SI Index Visualization 컴포넌트의 최종 감성적 시각화 목업(Mockup)을 제작하십시오. 디자인은 불확실성(Pain Point)에서 통제 가능성(Solution)으로 전환되는 경험을 명확히 시각적으로 보여주어야 합니다. → 산출물 sessions/2026-12-19T23-04/designer.md
 - [2026-12-19] Writer가 작성한 스크립트와 핵심 가치를 반영하여, 콘텐츠의 '불확실성 → 통제 가능성' 전환 시퀀스를 시각적으로 강조할 수 있는 릴스/숏폼용 비주얼 컨셉과 썸네일 디자인 브리프를 작성하십시오. → 산출물 sessions/2026-12-19T23-49/designer.md
+- [2026-12-20] Developer가 테스트 스위트를 실행할 때, 극단적 시나리오(Edge Case) 및 데이터 오류 발생 시의 시각적 피드백이 'SI_Index_Edge_Case_QA_Guide.md' 규격에 100% 부합하는지 검증 및 지원하십시오. → 산출물 sessions/2026-12-20T01-19/designer.md
