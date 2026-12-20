@@ -1,5 +1,5 @@
 # 📋 통합 스케줄
-_업데이트: 2026. 12. 20. 오후 4:35:44_
+_업데이트: 2026. 12. 20. 오후 5:35:18_
 
 ## 🤖 에이전트 최근 활동
 ### 📺 레오
@@ -11,21 +11,21 @@ _업데이트: 2026. 12. 20. 오후 4:35:44_
 - [2026-12-20] Secretary가 결정한 다음 작업이 'MVP 테스터 모집 캠페인 실행'일 경우, Writer가 제공한 5가지 헤드카피를 활용하여 A/B 테스트의 실제 캡션과 게시 시간, 최종 해시태그 세트를 확정하고 7일간의 구체적인 캠페인 전개 로드맵을 작성하십시오. → 산출물 sessions/2026-12-20T03-04/instagram.md
 - [2026-12-20] Writer가 제공할 A/B 테스트용 캡션 3세트를 기반으로, MVP 테스터 모집을 위한 인스타그램 캠페인의 최종 실행 계획을 수립하십시오. 포함되어야 할 요소는 최적의 게시 시간, 전환율 극대화를 위한 CTA(Call To Action) 구조, 그리고 최고 도달률을 위한 최종 해시태그 세트입니다. → 산출물 sessions/2026-12-20T04-49/instagram.md
 ### 🎨 Designer
-- [2026-12-20] Writer가 제공한 핵심 가치 카피 5세트와 Researcher가 분석한 타겟 Pain Point를 통합하여, MVP 캠페인(릴스/피드/랜딩 페이지)에 사용될 비주얼 컨셉 3가지에 대한 최종 디자인 브리프를 확정하십시오. 특히, '재정적 불안정성(Chaos/Deep Red)'에서 '정량적 통제감(Clarity/Sage Green)'으로의 시각적 전환을 극대화하는 상세 디자인 스펙(컬러 코드, 타이포그래피 적용 예시, 레이아웃 구조)을 명시해야 합니다. → 산출물 sessions/2026-12-20T07-02/designer.md
-- [2026-12-20] SH_Design_System_Guide.md를 기반으로, Concept A, B, C에 대한 Mockup 제작에 필요한 최종 상세 비주얼 가이드라인(레이아웃, 색상 적용 예시, 타이포그래피 스펙)을 정리하여 Developer에게 전달하십시오. → 산출물 sessions/2026-12-20T07-17/designer.md
 - [2026-12-20] CEO의 '🚀 다음 액션' 목록 중 2번(Concept B와 C의 스토리텔링 및 비주얼 전환 스펙 최종 정의)을 최우선으로 실행하십시오. 기존 디자인 시스템 가이드라인(SH_Design_System_Guide.md)을 기반으로, Concept B와 Concept C 각각에 대해 '재정적 불안정성(Chaos/Deep Red)'에서 '정량적 통제감(Clarity/Sage Green)'으로 전환되는 시각적 내러티브와 상세 디자인 스펙을 최종적으로 정의하고, 이를 Developer(코다리)가 프로토타입 제작에 즉시 사용할 수 있도록 명확
+- [2026-12-20] Developer가 제작하는 Mockup 프로토타입에 대한 QA 브리프(Mockup_QA_Checklist.md)를 확인하고, 디자인 규정 준수 여부 및 시각적 내러티브(Chaos -> Clarity)의 완결성을 최종 점검하여 피드백을 제공하십시오. → 산출물 sessions/2026-12-20T07-47/designer.md
+- [2026-12-20] 코다리(Developer)가 제작할 Concept B와 Concept C의 MVP 프로토타입에 대해, SH_Design_System_Guide.md 및 Mockup_QA_Checklist.md에 정의된 모든 규정(Sage Green Glow, Pretendard, Chaos -> Clarity 내러티브)을 기준으로 Mockup QA 검증 보고서를 작성하고 피드백을 제공하십시오. → 산출물 sessions/2026-12-20T08-32/designer.md
 ### 💻 코다리
-- [2026-12-20] Designer가 확정한 'final_instagram_design_brief.md'를 참조하여, 컨셉 1, 2, 3의 인스타그램 A/B 테스트용 릴스/피드 프로토타입 Mockup 3종을 제작하십시오. 제작 완료 후, Mockup_QA_Checklist.md를 사용하여 디자인 규정 준수 여부와 시각적 전환 흐름(Chaos $ightarrow$ Clarity)에 대한 통합 테스트를 즉시 실행하고 그 결과를 보고하십시오. → 산출물 sessions/2026-12-20T05-32/developer.md
 - [2026-12-20] 파일 'Final_Instagram_Design_Brief.md'의 모든 디자인 규정(Sage Green Glow, Pretendard, 데이터 기반 통제감)을 완벽히 준수하는 3가지 컨셉(Concept 1, 2, 3)의 인스타그램 릴스/피드 프로토타입 목업을 고해상도로 제작하십시오. 제작 후, 'Mockup_QA_Checklist.md'를 통해 디자인 규정 준수 여부를 100% 검증하는 보고서를 첨부하십시오. → 산출물 sessions/2026-12-20T06-32/developer.md
 - [2026-12-20] Designer가 제공한 Mockup 상세 가이드라인과 Mockup_QA_Checklist.md를 참조하여, 핵심 캠페인 3가지(A, B, C)의 프로토타입 Mockup을 제작하고, 정의된 모든 디자인 규정 준수 여부를 1차적으로 자동 검증(Self-Verification Loop)하십시오. → 산출물 sessions/2026-12-20T07-17/developer.md
+- [2026-12-20] 최종 확정된 'Final_Concept_B_C_Design_Specs.md'를 참고하여, 인스타그램 A/B 테스트용 Mockup 3종(Concept B, C 포함)의 프로토타입을 제작하십시오. 디자인 규정(Sage Green Glow, Pretendard, Grid System) 준수 여부를 최우선으로 검증하며, 개발 완료 시 'Mockup QA Checklist'를 통해 자체 검증 루프를 실행하십시오. → 산출물 sessions/2026-12-20T07-47/developer.md
 ### 💼 현빈
 - [2026-12-20] 타겟 청중(40~50대 주부)의 라이프스타일과 소비 패턴을 고려하여, '간단한 인테리어 서비스'에 적용할 수 있는 3가지 차별화된 수익화 모델(예: 구독, 수수료, 프리미엄 컨설팅)을 제안하고, 각 모델별 예상 KPI 및 초기 실행 난이도를 분석하십시오. → 산출물 sessions/2026-12-20T03-34/business.md
 - [2026-12-20] Researcher가 제공한 시장 분석 보고서를 바탕으로, 해당 서비스의 시장 규모, 최적의 수익 모델(Pricing Strategy), 그리고 초기 3개월 KPI를 설정하고 비즈니스 타당성을 검토해라. → 산출물 sessions/2026-12-20T05-47/business.md
 - [2026-12-20] 인테리어 매칭 서비스의 초기 수익화 모델(수수료/구독/광고 등)을 설계하고, 초기 3개월간의 핵심 성과 지표(KPI) 및 가격 구조(Pricing) 초안을 작성하십시오. → 산출물 sessions/2026-12-20T06-47/business.md
 ### 📱 영숙
-- [2026-12-20] 최근 24시간 동안의 모든 에이전트 활동(Writer, Researcher, Designer, Developer 등)과 회사 목표(월 매출 3천만원)를 요약하여 현재 가장 높은 가치를 창출할 수 있는 다음 단일 작업 1개를 전략적으로 결정하고 보고하십시오. → 산출물 sessions/2026-12-20T03-04/secretary.md
 - [2026-12-20] 회사 공동 목표, 지난 의사결정 로그, 에이전트 활동 기록 등을 모두 검토하고, 현재 가장 높은 가치를 창출할 수 있는 단일 작업 1개를 결정하여 구체적인 실행 계획과 함께 보고하십시오. (중복 작업 제외) → 산출물 sessions/2026-12-20T03-19/secretary.md
 - [2026-12-20] 최근 확정된 인스타그램 A/B 테스트 비주얼 컨셉 3종(Concept 1, 2, 3)과 랜딩 페이지 Hero Section 디자인 브리프를 검토하십시오. 이 자료를 기반으로 '디자인 에셋 제작 및 통합 테스트'를 최우선 과제로 설정하고, Designer와 Developer에게 구체적인 작업 분배 지시서(Design Brief & Implementation Request)를 작성하여 보고하십시오. → 산출물 sessions/2026-12-20T04-19/secretary.md
+- [2026-12-20] CEO의 메모리, 회사 공동 목표, 그리고 모든 에이전트의 최근 활동 로그를 심층 분석하여, 현재 가장 시급하고 가치 있는 다음 액션(Next Action) 1개를 결정하고, 해당 작업을 수행할 최적의 에이전트(1~2명)와 구체적인 실행 지시를 포함하여 보고서를 작성하십시오. → 산출물 sessions/2026-12-20T08-17/secretary.md
 ### ✍️ Writer
 - [2026-12-20] Researcher가 제공한 40~50대 주부의 Pain Point를 기반으로, SH의 핵심 가치인 '99% 예측 가능한 비용'을 접목한 3가지 새로운 마케팅 후크(Hook)와 서비스 카피를 초안 작성하십시오. (톤앤매너: 신뢰감, 통제감 강조) → 산출물 sessions/2026-12-20T04-34/writer.md
 - [2026-12-20] Writer가 작성한 3가지 핵심 마케팅 후크를 활용하여, 40~50대 주부 타겟의 공감을 극대화할 수 있는 A/B 테스트용 인스타그램 캡션(릴스/피드) 3세트(각 후크당 1세트)를 작성하십시오. 톤앤매너는 '신뢰감'과 '통제감'을 유지해야 합니다. → 산출물 sessions/2026-12-20T04-49/writer.md
