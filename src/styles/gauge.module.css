@@ -1,0 +1,57 @@
+/*
+ * @fileoverview SIIndexGauge 컴포넌트의 스타일 정의.
+ * SH 디자인 시스템 가이드라인(Sage Green Glow, Deep Red Chaos)을 반영합니다.
+ */
+
+.gauge {
+  /* 기본 컨테이너 스타일 */
+  width: 300px;
+  height: 150px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s ease-in-out; /* 상태 전환 시 부드러운 애니메이션 */
+}
+
+/* --- Chaos State (Deep Red) --- */
+.chaos {
+  background: linear-gradient(to right, #8B0000, #B22222); /* Deep Red */
+  box-shadow: 0 0 15px rgba(18, 18, 18, 0.5);
+}
+
+/* --- Clarity State (Sage Green Glow) --- */
+.clarity {
+  background: linear-gradient(to right, #6B8E23, #3CB371); /* Sage Green */
+  /* 핵심: Glow 효과를 통해 정량적 통제감을 시각적으로 증명 */
+  box-shadow: 0 0 20px rgba(107, 142, 35, 0.8), 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.gaugeFill {
+  height: 100%;
+  background-color: #ffffff; /* 채움 영역의 기본 색상 (데이터 시각화 영역) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* 가속도 있는 채움 애니메이션 */
+}
+
+.gaugeLabel {
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 1.1em;
+}
+
+.gaugeValueText {
+  font-size: 2.5em;
+  font-weight: 900;
+}
+
+.gaugeTitle {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.7);
+}

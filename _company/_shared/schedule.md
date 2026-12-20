@@ -1,5 +1,5 @@
 # 📋 통합 스케줄
-_업데이트: 2026. 12. 20. 오후 5:35:18_
+_업데이트: 2026. 12. 20. 오후 5:52:39_
 
 ## 🤖 에이전트 최근 활동
 ### 📺 레오
@@ -11,13 +11,13 @@ _업데이트: 2026. 12. 20. 오후 5:35:18_
 - [2026-12-20] Secretary가 결정한 다음 작업이 'MVP 테스터 모집 캠페인 실행'일 경우, Writer가 제공한 5가지 헤드카피를 활용하여 A/B 테스트의 실제 캡션과 게시 시간, 최종 해시태그 세트를 확정하고 7일간의 구체적인 캠페인 전개 로드맵을 작성하십시오. → 산출물 sessions/2026-12-20T03-04/instagram.md
 - [2026-12-20] Writer가 제공할 A/B 테스트용 캡션 3세트를 기반으로, MVP 테스터 모집을 위한 인스타그램 캠페인의 최종 실행 계획을 수립하십시오. 포함되어야 할 요소는 최적의 게시 시간, 전환율 극대화를 위한 CTA(Call To Action) 구조, 그리고 최고 도달률을 위한 최종 해시태그 세트입니다. → 산출물 sessions/2026-12-20T04-49/instagram.md
 ### 🎨 Designer
-- [2026-12-20] CEO의 '🚀 다음 액션' 목록 중 2번(Concept B와 C의 스토리텔링 및 비주얼 전환 스펙 최종 정의)을 최우선으로 실행하십시오. 기존 디자인 시스템 가이드라인(SH_Design_System_Guide.md)을 기반으로, Concept B와 Concept C 각각에 대해 '재정적 불안정성(Chaos/Deep Red)'에서 '정량적 통제감(Clarity/Sage Green)'으로 전환되는 시각적 내러티브와 상세 디자인 스펙을 최종적으로 정의하고, 이를 Developer(코다리)가 프로토타입 제작에 즉시 사용할 수 있도록 명확
 - [2026-12-20] Developer가 제작하는 Mockup 프로토타입에 대한 QA 브리프(Mockup_QA_Checklist.md)를 확인하고, 디자인 규정 준수 여부 및 시각적 내러티브(Chaos -> Clarity)의 완결성을 최종 점검하여 피드백을 제공하십시오. → 산출물 sessions/2026-12-20T07-47/designer.md
 - [2026-12-20] 코다리(Developer)가 제작할 Concept B와 Concept C의 MVP 프로토타입에 대해, SH_Design_System_Guide.md 및 Mockup_QA_Checklist.md에 정의된 모든 규정(Sage Green Glow, Pretendard, Chaos -> Clarity 내러티브)을 기준으로 Mockup QA 검증 보고서를 작성하고 피드백을 제공하십시오. → 산출물 sessions/2026-12-20T08-32/designer.md
+- [2026-12-20] Mockup QA 보고서(Mockup_Verification_Report.md)를 최종 검토하고, Concept B와 Concept C에 대한 최종 디자인 시스템 확정 브리프(Final_Design_Brief_Concepts_B_C.md)를 생성하십시오. 이 브리프에는 SH_Design_System_Guide.md의 모든 규정 준수 항목을 100% 체크해야 합니다. → 산출물 sessions/2026-12-20T08-47/designer.md
 ### 💻 코다리
-- [2026-12-20] 파일 'Final_Instagram_Design_Brief.md'의 모든 디자인 규정(Sage Green Glow, Pretendard, 데이터 기반 통제감)을 완벽히 준수하는 3가지 컨셉(Concept 1, 2, 3)의 인스타그램 릴스/피드 프로토타입 목업을 고해상도로 제작하십시오. 제작 후, 'Mockup_QA_Checklist.md'를 통해 디자인 규정 준수 여부를 100% 검증하는 보고서를 첨부하십시오. → 산출물 sessions/2026-12-20T06-32/developer.md
 - [2026-12-20] Designer가 제공한 Mockup 상세 가이드라인과 Mockup_QA_Checklist.md를 참조하여, 핵심 캠페인 3가지(A, B, C)의 프로토타입 Mockup을 제작하고, 정의된 모든 디자인 규정 준수 여부를 1차적으로 자동 검증(Self-Verification Loop)하십시오. → 산출물 sessions/2026-12-20T07-17/developer.md
 - [2026-12-20] 최종 확정된 'Final_Concept_B_C_Design_Specs.md'를 참고하여, 인스타그램 A/B 테스트용 Mockup 3종(Concept B, C 포함)의 프로토타입을 제작하십시오. 디자인 규정(Sage Green Glow, Pretendard, Grid System) 준수 여부를 최우선으로 검증하며, 개발 완료 시 'Mockup QA Checklist'를 통해 자체 검증 루프를 실행하십시오. → 산출물 sessions/2026-12-20T07-47/developer.md
+- [2026-12-20] Designer가 제공한 Final_Design_Brief_Concepts_B_C.md를 기반으로 MVP 프로토타입 개발을 위한 상세 기술 스펙과 아키텍처 설계 문서를 작성하십시오. 특히, 'Chaos -> Clarity' 시각적 내러티브 구현을 위한 핵심 컴포넌트(SI Index Gauge)의 구현 방안을 명시하십시오. → 산출물 sessions/2026-12-20T08-47/developer.md
 ### 💼 현빈
 - [2026-12-20] 타겟 청중(40~50대 주부)의 라이프스타일과 소비 패턴을 고려하여, '간단한 인테리어 서비스'에 적용할 수 있는 3가지 차별화된 수익화 모델(예: 구독, 수수료, 프리미엄 컨설팅)을 제안하고, 각 모델별 예상 KPI 및 초기 실행 난이도를 분석하십시오. → 산출물 sessions/2026-12-20T03-34/business.md
 - [2026-12-20] Researcher가 제공한 시장 분석 보고서를 바탕으로, 해당 서비스의 시장 규모, 최적의 수익 모델(Pricing Strategy), 그리고 초기 3개월 KPI를 설정하고 비즈니스 타당성을 검토해라. → 산출물 sessions/2026-12-20T05-47/business.md
