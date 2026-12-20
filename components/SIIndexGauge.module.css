@@ -1,0 +1,77 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.gaugeContainer {
+  width: 300px;
+  height: 30px;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  /* 기본 Chaos 상태 (회색/불안정) */
+  background: linear-gradient(90deg, #888, #ccc); 
+  transition: background 1s ease-out;
+}
+
+.gaugeFill {
+  height: 100%;
+  background-color: #d3d3d3; /* 기본 채움 색상 */
+  transition: width 1s ease-out; /* 시각적 전환 애니메이션 */
+  position: absolute;
+  left: 0;
+}
+
+/* --- State Definitions (Chaos -> Clarity Narrative) --- */
+/* Clarity: Sage Green Glow (안정적, 통제됨) */
+.clarity {
+  background: linear-gradient(90deg, #a3c78a, #5e945e); 
+}
+.clarity .gaugeFill {
+  background-color: #5e945e; 
+}
+
+/* Warning: Amber/Transition (경고, 주의 필요) */
+.warning {
+  background: linear-gradient(90deg, #ffc107, #e0a800); 
+}
+.warning .gaugeFill {
+  background-color: #e0a800; 
+}
+
+/* Chaos: Deep Red (불안정, 통제 불능) */
+.chaos {
+  background: linear-gradient(90deg, #dc3545, #8b0000); 
+}
+.chaos .gaugeFill {
+  background-color: #8b0000; 
+}
+
+.ratioDisplay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.ratioUnit {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.statusText {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 10px;
+}
