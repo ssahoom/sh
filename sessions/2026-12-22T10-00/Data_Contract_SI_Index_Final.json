@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "description": "SI Index Gauge Component의 핵심 예산 변동성 항목(A, B, C)에 대한 최종 데이터 계약. 1.01% 예산 통제 및 Chaos Trigger 검증을 위해 설계됨.",
+    "budget_control_tolerance": "1.01%",
+    "chaos_trigger_threshold": "5.0%"
+  },
+  "data_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "항목 고유 식별자 (A: 자재비, B: 시공비, C: 부대비용)"
+        },
+        "item_name_kr": {
+          "type": "string",
+          "description": "한국어 항목명"
+        },
+        "base_estimate_krw": {
+          "type": "number",
+          "description": "최적 예측 값 (Central Estimate). 이 값을 기준으로 1.01% 통제율이 적용됨."
+        },
+        "min_value_krw": {
+          "type": "number",
+          "description": "최소 예산 범위 (Min Bound). 이 값은 Chaos Trigger 검증의 하한선 역할을 함."
+        },
+        "max_value_krw": {
+          "type": "number",
+          "description": "최대 예산 범위 (Max Bound). 이 값은 Chaos Trigger 검증의 상한선 역할을 함."
+        },
+        "risk_level": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "해당 항목의 시장 변동성 리스크 등급"
+        }
+      },
+      "required": ["item_id", "item_name_kr", "base_estimate_krw", "min_value_krw", "max_value_krw", "risk_level"]
+    }
+  },
+  "data_contract_examples": [
+    {
+      "item_id": "A",
+      "item_name_kr": "인테리어 자재비",
+      "base_estimate_krw": 3200000,
+      "min_value_krw": 2900000,
+      "max_value_krw": 3500000,
+      "risk_level": "MEDIUM",
+      "notes": "자재 수급 및 선택에 따라 변동 폭이 있으나, 1.01% 통제 범위 내에서 관리 필요."
+    },
+    {
+      "item_id": "B",
+      "item_name_kr": "시공 인건비",
+      "base_estimate_krw": 4500000,
+      "min_value_krw": 4200000,
+      "max_value_krw": 4800000,
+      "risk_level": "MEDIUM",
+      "notes": "시공 난이도 및 인력 투입 시간에 따라 변동. 주요 변동성 항목 중 하나."
+    },
+    {
+      "item_id": "C",
+      "item_name_kr": "부대 비용 및 디자인 수수료",
+      "base_estimate_krw": 1800000,
+      "min_value_krw": 1600000,
+      "max_value_krw": 2000000,
+      "risk_level": "LOW",
+      "notes": "계약 및 초기 설계에 관련된 비용. 상대적으로 예측 가능함."
+    }
+  ],
+  "validation_logic_summary": {
+    "budget_control_check": "실제 견적(Actual Quote)이 'base_estimate_krw' ± 1.01% 범위 내에 있는지 검증한다. (예: 3200000 * 1.0101 = 3232320.32, 3200000 * 0.9899 = 3167680.32)",
+    "chaos_trigger_check": "실제 견적이 'min_value_krw'와 'max_value_krw'의 경계 범위를 5.0% 이상 벗어날 경우, 'Chaos State'로 분류하고 사용자에게 경고를 발생시킨다."
+  }
+}
