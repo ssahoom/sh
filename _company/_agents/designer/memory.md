@@ -147,3 +147,4 @@ _Designer 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-20] MVP의 메인 화면(SI Index Gauge 컴포넌트 포함)에 대한 최종 디자인 승인안을 제시하십시오. 특히, 데이터 기반의 '통제감'과 '안정감(Grounded Clarity)'을 Sage Green과 Terracotta Accent를 활용하여 어떻게 시각적으로 표현할지 구체적인 와이어프레임과 스타일 가이드를 포함하여 확정하십시오. → 산출물 sessions/2026-12-20T22-32/designer.md
 - [2026-12-21] MVP 핵심 컴포넌트인 SI Index Gauge의 최종 UX/UI를 확정하십시오. 40~50대 주부 타겟층에게 '불확실성 해소'와 '안정감(Grounded Clarity)'을 가장 효과적으로 전달할 수 있는 인터랙션, 색상, 타이포그래피의 세부 가이드라인을 제시하십시오. → 산출물 sessions/2026-12-21T02-32/designer.md
 - [2026-12-21] 콘텐츠의 주제인 '예산 통제'와 '불확실성 해소'를 시각적으로 표현하기 위한 디자인 브리프를 작성하십시오. 특히 'Sage Green'과 'Terracotta' 컬러를 활용하여 'Grounded Clarity'를 효과적으로 전달하는 방식으로 브리프를 구체화하십시오. → 산출물 sessions/2026-12-21T04-17/designer.md
+- [2026-12-21] 최근 확정된 '예산 통제/불확실성 해소' 디자인 브리프(Sage Green/Terracotta, Grounded Clarity)를 기반으로, 40~50대 주부 타겟층을 위한 Instagram 릴스 및 캐러셀 포스트의 시각적 초안(Visual Draft)을 즉시 제작하십시오. 핵심 메시지인 '1.01% 예산 통제'가 시각적으로 강조되도록 디자인해 주십시오. → 산출물 sessions/2026-12-21T05-02/designer.md
