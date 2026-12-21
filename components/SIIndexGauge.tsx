@@ -1,67 +1,123 @@
-/**
- * @file SIIndexGauge.tsx
- * @description SI Index Visualization Component. 재정적 불안(Chaos)을 정량적 통제감(Clarity)으로 전환하는 시각적 게이지.
- * @author Codary (Senior Fullstack Engineer)
- * @version 1.0.0
- */
+import React, { useState, useEffect } from 'react';
 
-import React, { FC } from 'react';
-import styles from './SIIndexGauge.module.css';
-
-// --- Design Principles Compliance ---
-// 1. Narrative: Chaos (Deep Red/Unstable) -> Clarity (Sage Green/Stable)
-// 2. Metric: Ratio <= 1.01 (Clarity/Success)
-// 3. Typography: Pretendard (Implicitly used via global CSS)
-
-interface SIIndexGaugeProps {
-  /** 현재 지출 대비 견적 비율 (예: 0.98, 1.01, 1.20) */
-  currentRatio: number;
-  /** 게이지의 최대 가시적 범위 (예: 1.2) */
-  maxRange: number;
+// --- TYPES ---
+interface SIIndexData {
+  budgetEstimate: number; // 견적 금액
+  actualCost: number;    // 실제 지출 금액
+  lastUpdated: Date;
 }
 
-const SIIndexGauge: FC<SIIndexGaugeProps> = ({ currentRatio, maxRange }) => {
-  
-  // 비율 기반 상태 정의: 통제 가능 여부 판단
-  // 1.01 이하: Clarity (Success/Sage Green)
-  // 1.01 초과 ~ 1.2: Warning (Amber/Transition)
-  // 1.2 초과: Chaos (Failure/Deep Red)
-  const getGaugeState = (ratio: number): 'clarity' | 'warning' | 'chaos' => {
-    if (ratio <= 1.01) return 'clarity'; // 예산 오차율 제로 구간
-    if (ratio <= maxRange) return 'warning'; // 통제 가능한 범위 내
-    return 'chaos'; // 통제 불능 구간
+interface SIIndexState {
+  ratio: number; // actualCost / budgetEstimate
+  status: 'Chaos' | 'Clarity';
+}
+
+// --- CONSTANTS (Grounded Clarity Design) ---
+const CLARITY_THRESHOLD = 1.01;
+const CHAOS_THRESHOLD = 1.2;
+const COLORS = {
+  clarity: '#38a169', // Sage Green
+  chaos: '#e53e3e',   // Terracotta Red (for contrast)
+  text: '#2d3748',
+};
+
+/**
+ * @description SI Index Gauge 컴포넌트. 재정적 불안(Chaos)에서 정량적 통제감(Clarity)으로 전환되는 시각화를 담당합니다.
+ * @param data - SI Index 데이터
+ * @returns React.ReactElement
+ */
+const SIIndexGauge: React.FC<{ data: SIIndexData }> = ({ data }) => {
+  const [indexState, setIndexState] = useState<SIIndexState>({
+    ratio: 1,
+    status: 'Clarity',
+  });
+
+  // Core Logic: Ratio Calculation and Status Determination
+  useEffect(() => {
+    if (data.budgetEstimate <= 0) {
+      setIndexState({ ratio: 0, status: 'Chaos' });
+      return;
+    }
+
+    const calculatedRatio = data.actualCost / data.budgetEstimate;
+    let newStatus: 'Chaos' | 'Clarity' = 'Clarity';
+
+    if (calculatedRatio > CHAOS_THRESHOLD) {
+      newStatus = 'Chaos';
+    } else if (calculatedRatio > CLARITY_THRESHOLD) {
+      // Warning state, but still leaning towards Chaos if over 1.01
+      newStatus = 'Chaos';
+    }
+    
+    setIndexState({ ratio: calculatedRatio, status: newStatus });
+  }, [data]);
+
+  // Helper function for visualization (Circular Gauge representation)
+  const renderGauge = () => {
+    const { ratio, status } = indexState;
+    const percentage = Math.min(ratio * 100, 200); // Max visualization at 200%
+    const color = status === 'Clarity' ? COLORS.clarity : COLORS.chaos;
+
+    return (
+      <div style={{
+        position: 'relative',
+        width: '200px',
+        height: '200px',
+        borderRadius: '50%',
+        border: '10px solid #cbd5e0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+      }}>
+        {/* Background Arc (Chaos State) */}
+        <svg width="100%" height="100%" viewBox="0 0 200 200" style={{ position: 'absolute' }}>
+          <path
+            d="M 10 150 A 100 100 0 0 1 190 150"
+            fill="none"
+            stroke="#cbd5e0"
+            strokeWidth="15"
+          />
+        </svg>
+        
+        {/* Foreground Arc (Current Ratio Visualization) */}
+        <svg width="100%" height="100%" viewBox="0 0 200 200" style={{ position: 'absolute' }}>
+          <path
+            d="M 10 150 A 100 100 0 0 1 190 150"
+            fill="none"
+            stroke={color}
+            strokeWidth="15"
+            strokeDasharray={`${percentage} ${200 - percentage}`}
+            strokeLinecap="round"
+            transform="rotate(-90 100 100)"
+          />
+        </svg>
+
+        {/* Text Overlay */}
+        <div style={{ position: 'relative', textAlign: 'center' }}>
+          <h2 style={{ color: color, fontSize: '36px', fontWeight: 'bold' }}>
+            {ratio.toFixed(2)}x
+          </h2>
+          <p style={{ color: COLORS.text, fontSize: '16px' }}>
+            {status === 'Clarity' ? '통제 상태 (✅)' : '불안 상태 (⚠️)'}
+          </p>
+        </div>
+      </div>
+    );
   };
 
-  const state = getGaugeState(currentRatio);
-
-  // 게이지의 시각적 채움 정도 (0.0 ~ 1.0)
-  const fillPercentage = Math.min(1, Math.max(0, (currentRatio / maxRange)));
-
-  // Tailwind/Styled CSS를 대체할 간단한 동적 스타일 적용 (실제 환경에서는 CSS Module 사용)
-  const gaugeClass = `${styles.gaugeContainer} ${styles[state]}`;
-
   return (
-    <div className={styles.container}>
-      <div className={gaugeClass}>
-        {/* 핵심 시각화: 현재 비율 표시 */}
-        <div className={styles.ratioDisplay}>
-          {currentRatio.toFixed(2)}
-          <span className={styles.ratioUnit}>x</span>
-        </div>
-
-        {/* 시각적 게이지 채움 (Chaos -> Clarity 애니메이션 구현 예정) */}
-        <div 
-          className={styles.gaugeFill} 
-          style={{ width: `${fillPercentage * 100}%` }}
-        ></div>
+    <div style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '8px', textAlign: 'center' }}>
+      <h3 style={{ marginBottom: '15px', color: COLORS.text }}>
+        SI Index Gauge: 예산 통제율 ({data.lastUpdated.toLocaleDateString()})
+      </h3>
+      {renderGauge()}
+      <div style={{ marginTop: '20px', fontSize: '14px', color: COLORS.text }}>
+        <p>견적 대비 실제 지출 비율: {indexState.ratio.toFixed(2)}</p>
+        <p style={{ fontWeight: 'bold', color: indexState.status === 'Clarity' ? COLORS.clarity : COLORS.chaos }}>
+          {indexState.status === 'Clarity' ? '✨ 1.01% 예산 통제 보장 달성' : '🚨 1.01% 초과, 통제 필요'}
+        </p>
       </div>
-      
-      {/* 상태 설명 텍스트: WHY를 설명 */}
-      <p className={styles.statusText}>
-        {state === 'clarity' && '✅ 예산 오차율 제로: 완벽히 통제됩니다.'}
-        {state === 'warning' && '⚠️ 통제 범위 내: 예산에 주의가 필요합니다.'}
-        {state === 'chaos' && '❌ 통제 불능: 예산 초과 위험이 높습니다.'}
-      </p>
     </div>
   );
 };
