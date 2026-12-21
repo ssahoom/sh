@@ -1,0 +1,31 @@
+{
+  "data_sources": [
+    {
+      "name": "Manufacturer API A (Raw Material Cost)",
+      "api_endpoint": "/api/v1/cost",
+      "latency_p95_ms": 450,
+      "data_format": "JSON",
+      "update_frequency_min": 5,
+      "integration_complexity": "Medium",
+      "notes": "High precision, but latency exceeds MVP requirement."
+    },
+    {
+      "name": "Wholesaler API B (Inventory/Pricing)",
+      "api_endpoint": "/api/v2/pricing",
+      "latency_p95_ms": 180,
+      "data_format": "XML",
+      "update_frequency_min": 1,
+      "integration_complexity": "High",
+      "notes": "Low latency, but XML parsing and authentication is complex."
+    },
+    {
+      "name": "Government Data Feed C (Macro Index)",
+      "api_endpoint": "/data/macro/index",
+      "latency_p95_ms": 30,
+      "data_format": "CSV",
+      "update_frequency_min": 60,
+      "integration_complexity": "Low",
+      "notes": "Very stable and fast, but low temporal resolution (slow update)."
+    }
+  ]
+}
