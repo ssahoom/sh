@@ -248,3 +248,6 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-22] BudgetControlService.ts 분석 결과를 기반으로, O(1) 복잡도 및 P95 < 300ms 성능 제약을 검증할 수 있는 완전한 Unit Test와 Integration Test를 생성하고 작성하십시오. 테스트 환경 구축과 함께 Git에 커밋할 준비를 완료하십시오. → 산출물 sessions/2026-12-22T14-17/developer.md
 - [2026-12-22] Designer가 승인한 UI/UX 와이어프레임을 바탕으로, BudgetControlService.ts의 O(1) 복잡도 및 P95 < 300ms 성능 제약을 충족하는 핵심 백엔드/프론트엔드 로직의 초기 개발 및 구조를 확립하십시오. → 산출물 sessions/2026-12-22T14-47/developer.md
 - [2026-12-22] Business 팀이 정의한 FSD를 기반으로, O(1) 복잡도 및 P95 < 300ms 성능 제약을 충족하는 API 설계 명세서와 데이터베이스 스키마 초안을 작성하십시오. 특히 핵심 위험 모델 계산을 위한 캐싱 전략과 데이터 파이프라인 구조를 명시해야 합니다. → 산출물 sessions/2026-12-22T15-47/developer.md
+- [2026-12-22] 최종 디자인 사양서(specs/SI_Index_Gauge_Component_Set.md)를 기반으로 SI Index Gauge 컴포넌트의 프론트엔드 프로토타입 구현을 시작하십시오. O(1) 복잡도 및 P95 < 300ms 성능 제약을 반드시 준수하며, Sage Green 및 Terracotta 색상 규정을 완벽하게 반영해야 합니다. → 산출물 sessions/2026-12-22T16-17/developer.md
+- [2026-12-22] Designer가 제공한 최종 UI/UX 와이어프레임을 바탕으로, BudgetControlService.ts의 핵심 로직을 구현하십시오. 구현 시 O(1) 복잡도 및 P95 < 300ms 성능 제약을 반드시 충족하며, 실시간 예산 추적 기능의 초기 프로토타입을 작성하고 테스트하십시오. → 산출물 sessions/2026-12-22T17-32/developer.md
+- [2026-12-22] 지난 로그에서 식별된 코드베이스를 바탕으로, '0.01% 예산 통제율'을 계산하는 핵심 로직인 `BudgetControlService.ts`를 O(1) 복잡도 및 P95 < 300ms 성능 제약 하에 즉시 구현하십시오. 핵심 위험 모델 계산 결과의 캐싱 전략을 반드시 적용하고, 테스트 코드를 작성하여 자기 검증 루프를 거치십시오. → 산출물 sessions/2026-12-22T17-47/developer.md
