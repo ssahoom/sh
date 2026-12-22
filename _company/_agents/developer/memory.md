@@ -247,3 +247,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-22] SI Index Gauge 컴포넌트의 기술적 안정성을 확보하기 위해, O(1) 복잡도 및 P95 < 300ms 성능 제약을 만족하는 완전한 통합 테스트 환경(Test Environment)을 구축하고, 핵심 USP인 '0.01% 예산 통제율'의 초기 검증 로직을 구현하십시오. → 산출물 sessions/2026-12-22T14-02/developer.md
 - [2026-12-22] BudgetControlService.ts 분석 결과를 기반으로, O(1) 복잡도 및 P95 < 300ms 성능 제약을 검증할 수 있는 완전한 Unit Test와 Integration Test를 생성하고 작성하십시오. 테스트 환경 구축과 함께 Git에 커밋할 준비를 완료하십시오. → 산출물 sessions/2026-12-22T14-17/developer.md
 - [2026-12-22] Designer가 승인한 UI/UX 와이어프레임을 바탕으로, BudgetControlService.ts의 O(1) 복잡도 및 P95 < 300ms 성능 제약을 충족하는 핵심 백엔드/프론트엔드 로직의 초기 개발 및 구조를 확립하십시오. → 산출물 sessions/2026-12-22T14-47/developer.md
+- [2026-12-22] Business 팀이 정의한 FSD를 기반으로, O(1) 복잡도 및 P95 < 300ms 성능 제약을 충족하는 API 설계 명세서와 데이터베이스 스키마 초안을 작성하십시오. 특히 핵심 위험 모델 계산을 위한 캐싱 전략과 데이터 파이프라인 구조를 명시해야 합니다. → 산출물 sessions/2026-12-22T15-47/developer.md
