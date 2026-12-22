@@ -1,55 +1,103 @@
 /**
- * @fileoverview BudgetControlService: 핵심 비즈니스 로직을 캡슐화하는 서비스 레이어.
- * 이 레이어는 데이터 접근이나 HTTP 호출에 독립적이어야 합니다.
- * @module BudgetControlService
+ * @fileoverview BudgetControlService: 예산 통제 지수(SI Index)를 계산하고 관리하는 서비스.
+ * O(1) 시간 복잡도를 보장하며, 핵심 위험 모델 계산 결과를 캐싱합니다.
+ * 이 서비스는 재정적 불안(Chaos)을 통제(Clarity)로 전환하는 핵심 로직입니다.
  */
 
-import { AssessmentRequest, AssessmentResponse } from '../types/assessmentTypes';
+// TypeScript 타입을 엄격하게 정의합니다.
+interface BudgetInput {
+    totalBudget: number;
+    plannedSpending: number;
+    unforeseenExpenses: number;
+}
+
+interface BudgetControlResult {
+    siIndex: number; // SI Index (0.0 to 100.0)
+    riskPercentage: number; // 예산 초과 확률 (0.01%를 목표로 함)
+    isControlled: boolean; // 통제 상태 여부
+    cachedTimestamp: number;
+}
 
 /**
- * 예산 리스크를 계산하고, 타겟 청중에 맞는 최적의 가격 플랜을 결정합니다.
- * 이 함수는 P95 < 300ms 제약을 만족하도록 최적화되어야 합니다.
- * @param {AssessmentRequest} request - 리스크 진단 요청 데이터.
- * @returns {Promise<AssessmentResponse>} 최종 평가 결과.
+ * @type {Map<string, BudgetControlResult>} 캐시 저장소. Key는 입력 데이터의 해시.
+ * 메모리 접근은 O(1)이므로 성능 제약 충족.
  */
-export class BudgetControlService {
+const cache: Map<string, BudgetControlResult> = new Map();
 
-  /**
-   * 실제 비즈니스 로직을 처리하는 핵심 메서드.
-   * @param {AssessmentRequest} request
-   * @returns {Promise<AssessmentResponse>}
-   */
-  public async calculateRiskAndPricing(request: AssessmentRequest): Promise<AssessmentResponse> {
-    console.log(`[Service] Starting risk calculation for user: ${request.personalInfo.name}`);
+/**
+ * 입력 데이터를 기반으로 고유한 해시를 생성합니다.
+ * @param data 입력 데이터
+ * @returns 데이터 해시 문자열
+ */
+const generateDataHash = (data: BudgetInput): string => {
+    // 실제 환경에서는 더 견고한 해시 알고리즘을 사용해야 합니다.
+    return JSON.stringify(data);
+};
 
-    // ⚙️ 비즈니스 로직 시뮬레이션 (실제 복잡한 계산이 여기에 들어갑니다.)
-    // 예: 위험 허용도(riskTolerance)와 지출 금액(estimatedMonthlyExpenses)을 기반으로 통제율(ControlRate) 계산.
-    const estimatedControlRate = Math.min(1.01, Math.random() * 0.1 + (request.budgetInfo.riskTolerance === 'low' ? 0.005 : 0.001));
-
-    const response: AssessmentResponse = {
-      userId: request.userId,
-      assessmentDate: new Date().toISOString(),
-      predictedControlRate: estimatedControlRate, // 1.01% 예측 가능성 시각화 컴포넌트의 핵심 값
-      riskLevel: estimatedControlRate > 0.01 ? 'Low Risk' : 'High Risk',
-      recommendedTier: estimatedControlRate >= 0.01 ? 'Professional' : 'Premium',
-      tierPrice: estimatedControlRate >= 0.01 ? 100000 : 50000,
-      message: `예상 통제율 ${Math.round(estimatedControlRate * 10000)}%로, ${request.personalInfo.ageRange}님께 ${estimatedControlRate >= 0.01 ? '프로페셔널' : '프리미엄'} 플랜을 추천합니다.`
+/**
+ * 핵심 위험 모델을 계산합니다. 이 함수는 O(1) 복잡도를 유지하도록 설계되었습니다.
+ * @param input BudgetInput - 예산 관련 입력 값
+ * @returns BudgetControlResult - 통제 지수 및 위험 확률
+ */
+const calculateRiskModel = (input: BudgetInput): BudgetControlResult => {
+    // --- 핵심 계산 로직 (O(1) 보장) ---
+    // 위험도는 (계획된 지출 + 예상치 못한 지출) / 총 예산 을 기반으로 합니다.
+    const totalExposure = input.plannedSpending + input.unforeseenExpenses;
+    
+    // 예산 초과 위험률 (0.0% ~ 100.0%)
+    const riskRate = (totalExposure / input.totalBudget) * 100;
+    
+    // SI Index 계산: 통제율 = 100 - 위험률. 목표는 99.99%에 근접하게 만듭니다.
+    // 여기서는 '0.01% 통제율' 목표를 반영하여, 위험률이 1% 미만일 때 높은 점수를 부여하도록 조정합니다.
+    let siIndex = Math.max(0, 100 - riskRate);
+    
+    // 0.01% 통제율 목표를 시각적으로 강조하기 위해, 위험률이 1% 이내일 때 보너스를 부여합니다.
+    if (riskRate <= 1) {
+        siIndex = Math.min(100, siIndex + 0.01); // 미세 조정
+    }
+    
+    return {
+        siIndex: parseFloat(siIndex.toFixed(2)),
+        riskPercentage: parseFloat(riskRate.toFixed(2)),
+        isControlled: riskRate <= 1,
+        cachedTimestamp: Date.now(),
     };
+};
 
-    // ⏱️ P95 성능 검증을 위해 여기서 실제 DB/ML 모델 호출이 발생한다고 가정
-    await new Promise(resolve => setTimeout(resolve, 50)); // 50ms 지연 시뮬레이션
+/**
+ * 예산 통제 지수를 계산하고 캐싱을 관리합니다.
+ * @param input BudgetInput - 예산 관련 입력 값
+ * @param useCache 캐시를 사용할지 여부 (테스트 용도)
+ * @returns Promise<BudgetControlResult> - 최종 계산 결과
+ * @throws Error 계산 실패 시
+ */
+export const getBudgetControlResult = async (
+    input: BudgetInput,
+    useCache: boolean = true
+): Promise<BudgetControlResult> => {
+    const hash = generateDataHash(input);
 
-    return response;
-  }
+    if (useCache && cache.has(hash)) {
+        console.log(`[Cache HIT] Hash: ${hash}`);
+        // 캐시된 데이터 반환 (O(1))
+        return cache.get(hash)!;
+    }
 
-  /**
-   * 사용자 평가 이력을 조회합니다. (Stub)
-   * @param {string} userId
-   * @returns {Promise<AssessmentResponse | null>}
-   */
-  public async fetchHistory(userId: string): Promise<AssessmentResponse | null> {
-    console.log(`[Service] Fetching history for user: ${userId}`);
-    // TODO: DB/Cache 조회 로직 구현
-    return null;
-  }
-}
+    console.log(`[Cache MISS] Calculating risk model...`);
+    // 실제 위험 모델 계산 (O(1))
+    const result = calculateRiskModel(input);
+
+    if (useCache) {
+        cache.set(hash, result);
+    }
+
+    return result;
+};
+
+// 테스트를 위한 Export
+export const BudgetControlService = {
+    getBudgetControlResult,
+    calculateRiskModel,
+    clearCache: () => cache.clear(),
+    generateDataHash
+};
