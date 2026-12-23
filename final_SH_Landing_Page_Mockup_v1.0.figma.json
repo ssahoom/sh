@@ -1,0 +1,15 @@
+{
+  "file_name": "Final_SH_Landing_Page_Mockup_v1.0.figma.json",
+  "description": "랜딩 페이지 최종 목업. 모든 디자인 규정 및 정량적 데이터 통합 완료.",
+  "components": [
+    {"name": "Hero_Section", "specs": "타겟층의 불안감(Chaos)을 극대화하는 헤드라인. Terracotta(#C75D4E)를 배경으로 사용. 36px ExtraBold 타이포그래피 적용."},
+    {"name": "USP_Visualization_Section", "specs": "핵심 전환 구역. '숨겨진 비용 체크리스트' 데이터(평균 18% 초과 위험)를 Terracotta로 제시한 후, SI Index Gauge 컴포넌트(Sage Green #5C9D73)를 통해 '0.01% 예산 초과 통제'로 전환되는 모습을 시각화. 통제율 36px ExtraBold 강조."},
+    {"name": "SI_Index_Gauge_Component", "specs": "안정성 지수 게이지. 0.01% 통제율을 명확히 보여주는 고정 컴포넌트. (완벽히 확정됨)."},
+    {"name": "CTA_Section", "specs": "버튼 UI/UX. '무료 시뮬레이션 시작' CTA. Sage Green을 활용하여 명확한 행동 유도. 데이터 기반의 신뢰감 부여."}
+  ],
+  "design_system_tokens": {
+    "color_chaos": "#C75D4E",
+    "color_clarity": "#5C9D73",
+    "font_primary": "ExtraBold_36px"
+  }
+}
