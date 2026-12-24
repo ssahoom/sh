@@ -1,53 +1,79 @@
+/**
+ * @file SIIndexGauge.test.tsx
+ * @description SIIndexGauge 컴포넌트 및 연관 로직에 대한 단위 테스트
+ * 핵심 목표: O(1) 로직의 정확성과 Chaos -> Clarity 전환 기능 검증.
+ */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import SIIndexGauge from './SIIndexGauge';
-import '@testing-library/jest-dom';
+import { BudgetInput } from '../services/BudgetControlService';
 
-// Mock the component implementation for testing purposes
-// (Assuming Jest/React Testing Library environment)
+// 테스트 환경을 위한 Mocking (실제 환경에서는 calculateRiskScore가 독립적으로 테스트됨)
+// 여기서는 컴포넌트가 올바르게 상태를 렌더링하는지 확인합니다.
 
 describe('SIIndexGauge Component Validation', () => {
-    const unit = 'Ratio';
+  
+  // 🧪 Test Case 1: 초기 상태 (Chaos State Simulation)
+  it('should initially display the Chaos state and Terracotta color when estimate > budget', () => {
+    // 예산 초과, 불확실성 높음 = Chaos
+    const chaosInput: BudgetInput = { 
+      targetBudget: 10000000, 
+      currentEstimate: 15000000, // 50% 초과
+      uncertaintyIndex: 0.5 
+    };
+    
+    render(<SIIndexGauge initialInput={chaosInput} />);
+    
+    // 'Chaos' 상태 확인
+    expect(screen.getByText(/⚠️ 불안정/i)).toBeInTheDocument();
+    // Terracotta 색상 (간접적 확인) - gauge-bar에 Chaos-title 클래스가 붙었는지 확인
+    const gaugeBar = screen.getByRole('presentation');
+    expect(gaugeBar).toHaveStyle('background-color: rgb(199, 93, 78)'); // Terracotta
+  });
 
-    // Test Case 1: Perfect Control (Clarity State)
-    test('Ratio <= 1.01일 때, "통제됨" 상태와 Grounded Sage 색상을 정확히 표시해야 한다.', () => {
-        const ratio = 0.99; // Well within control
-        render(<SIIndexGauge ratio={ratio} unit={unit} />);
-        
-        // 1. Check the core value display
-        expect(screen.getByText('0.99')).toBeInTheDocument();
-        
-        // 2. Check the status label and narrative
-        expect(screen.getByText('통제됨 (Clarity)')).toBeInTheDocument();
-        expect(screen.getByText('예산 통제 상태입니다. 1.01% 오차율 이하로 안정적인 재무 구조를 유지하고 있습니다.')).toBeInTheDocument();
-        
-        // 3. Check visual state (Since we can't easily test hex codes without advanced setup, we verify the logical state)
-        // We assume the implementation correctly maps Clarity to the designated color.
-    });
+  // 🧪 Test Case 2: 통제 상태 (Clarity State Simulation)
+  it('should display the Clarity state and Sage Green color when estimate < budget', () => {
+    // 예산 내, 불확실성 낮음 = Clarity
+    const clarityInput: BudgetInput = { 
+      targetBudget: 10000000, 
+      currentEstimate: 5000000, // 50% 미만 사용
+      uncertaintyIndex: 0.1 
+    };
+    
+    render(<SIIndexGauge initialInput={clarityInput} />);
+    
+    // 'Clarity' 상태 확인
+    expect(screen.getByText(/✅ 통제 가능/i)).toBeInTheDocument();
+    // Sage Green 색상 (간접적 확인)
+    const gaugeBar = screen.getByRole('presentation');
+    expect(gaugeBar).toHaveStyle('background-color: rgb(92, 157, 115)'); // Sage Green
+  });
+  
+  // 🧪 Test Case 3: 상호작용 검증 (Transition Test)
+  it('should transition from Chaos to Clarity when user inputs reduce the estimate', () => {
+    // 초기 상태: Chaos (150% 예산 초과)
+    const initialChaosInput: BudgetInput = { 
+      targetBudget: 10000000, 
+      currentEstimate: 15000000, 
+      uncertaintyIndex: 0.5 
+    };
+    
+    const { rerender } = render(<SIIndexGauge initialInput={initialChaosInput} />);
+    
+    // 1. 초기 Chaos 상태 확인
+    expect(screen.getByText(/⚠️ 불안정/i)).toBeInTheDocument();
 
-    // Test Case 2: Caution State (1.01 < Ratio <= 1.2)
-    test('1.01 < Ratio <= 1.2일 때, "주의 필요" 상태와 Muted Terracotta 색상을 정확히 표시해야 한다.', () => {
-        const ratio = 1.15; // Within caution range
-        render(<SIIndexGauge ratio={ratio} unit={unit} />);
-        
-        // 1. Check the core value display
-        expect(screen.getByText('1.15')).toBeInTheDocument();
-        
-        // 2. Check the status label and narrative
-        expect(screen.getByText('주의 필요 (Caution)')).toBeInTheDocument();
-        expect(screen.getByText('예산 초과가 감지되었습니다. 계획 대비 재정적 주의가 필요합니다.')).toBeInTheDocument();
-    });
-
-    // Test Case 3: Chaos State (Ratio > 1.2)
-    test('Ratio > 1.2일 때, "재정적 불안" 상태와 Muted Terracotta 색상을 정확히 표시해야 한다.', () => {
-        const ratio = 1.50; // Significantly out of control
-        render(<SIIndexGauge ratio={ratio} unit={unit} />);
-        
-        // 1. Check the core value display
-        expect(screen.getByText('1.50')).toBeInTheDocument();
-        
-        // 2. Check the status label and narrative
-        expect(screen.getByText('재정적 불안 (Chaos)')).toBeInTheDocument();
-        expect(screen.getByText('재정적 불안 상태입니다. 즉시 예산 및 지출 관리가 필요합니다.')).toBeInTheDocument();
-    });
+    // 2. 사용자 상호작용 (견적을 예산 이하로 변경)
+    const estimateInput = screen.getByPlaceholderText(/견적 입력/i);
+    fireEvent.change(estimateInput, { target: { value: '8000000' } }); // 예산 내로 진입
+    
+    // 3. 상태 변화 확인 (Transition Check)
+    // rerender를 통해 상태 변화가 UI에 반영되었는지 확인
+    rerender(<SIIndexGauge />);
+    
+    expect(screen.getByText(/✅ 통제 가능/i)).toBeInTheDocument();
+    // 색상 변화 확인 (Sage Green으로 전환되었는지)
+    const gaugeBar = screen.getByRole('presentation');
+    expect(gaugeBar).toHaveStyle('background-color: rgb(92, 157, 115)');
+  });
 });
