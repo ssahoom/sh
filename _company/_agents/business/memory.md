@@ -278,3 +278,4 @@ _이전 전체 기록(원본 356.6KB)은 `_archive/2026-12-14/business_memory_fu
 - [2026-12-25] Researcher가 제공한 시장 데이터와 회사 공동 목표(월 매출 3천만원)를 기반으로, 신규 인테리어 매칭 서비스의 초기 가격 구조(Pricing Tier) 및 수익화 전략(Revenue Model, KPI)을 제안하고, MVP 출시를 위한 최소 기능 정의(Minimum Viable Feature Set)를 도출하십시오. → 산출물 sessions/2026-12-25T14-18/business.md
 - [2026-12-25] 수집된 모든 데이터(기존 목표, 재정 예측 서비스의 KPI, 신규 인테리어 서비스의 시장성)를 기반으로, 단기적인 매출 목표 달성 및 MVP 빠른 출시 관점에서 현재 진행 중인 재정 예측 서비스와 신규 인테리어 서비스 중 어느 것에 자원 투입을 집중할지 최종 전략적 판단을 내리십시오. → 산출물 sessions/2026-12-25T15-03/business.md
 - [2026-12-25] Researcher가 도출한 Pain Point와 회사의 핵심 가치('정량적 통제감', '안정감')를 기반으로, 인테리어 MVP에 적용할 Basic 및 Premium 구독 모델의 최종 가격 구조를 설계하고, 이를 포함하는 비즈니스 모델 캔버스(Business Model Canvas)를 완성하십시오. → 산출물 sessions/2026-12-25T15-18/business.md
+- [2026-12-25] 연구자가 수집한 시장 데이터를 바탕으로, 이 타겟층에게 가장 매력적일 수 있는 MVP 서비스 범위, 초기 가격 모델(예: Basic/Premium), 그리고 달성 가능한 초기 KPI를 구체적으로 제안하십시오. → 산출물 sessions/2026-12-25T18-18/business.md
