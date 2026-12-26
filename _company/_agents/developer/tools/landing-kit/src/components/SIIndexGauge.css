@@ -1,0 +1,69 @@
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+}
+
+.gauge-indicator {
+  width: 100%;
+  height: 30px;
+  background-color: #ccc;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+  width: 100%;
+  height: 30px;
+  background-color: #ccc;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.indicator-bar {
+  height: 100%;
+  background-color:; /* JS에서 동적으로 주입됨 */
+  transition: width 0.8s ease-out, background-color 0.5s ease;
+}
+
+.gauge-status {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.status-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.control-value {
+  font-size: 1rem;
+  color: #555;
+}
+
+.update-button {
+  margin-top: 25px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.update-button:hover {
+  background-color: #0056b3;
+}
+
+.loading {
+    font-size: 1.2rem;
+    color: #888;
+}
