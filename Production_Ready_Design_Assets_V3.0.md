@@ -1,80 +1,77 @@
-# 📦 Production-Ready Design Assets Package (V3.0)
+# 🎨 SH Production-Ready Design Assets Handoff (V3.0)
 
-**작성 목적:** 개발팀(코다리)이 SI Index Gauge 컴포넌트와 랜딩 페이지를 통합하고 QA를 수행하는 데 필요한 모든 시각적, 구조적, 기능적 최종 가이드를 제공합니다.
+## 🚀 1. 프로젝트 개요 및 목표
 
-**핵심 브랜드 메시지:** Chaos $\rightarrow$ Clarity (재정적 불안 $\rightarrow$ 정량적 통제감)
-**핵심 USP:** 0.01% 예산 초과 통제
-**브랜드 톤:** Stable Calm (데이터 기반, 신뢰감, 정교함)
+**프로젝트:** SH MVP 랜딩 페이지 및 핵심 컴포넌트
+**핵심 USP:** 예측 가능한 재정적 통제감 (예산 초과 확률 0.01% 통제)
+**시각적 목표:** 재정적 불안정(Chaos)을 정량적 안정감(Clarity)으로 전환시키는 경험 시각화.
+**브랜드 톤:** Stable Calm (신뢰성, 명료성, 정밀함)
+**타겟 청중:** 40~50대 주부 (간단 인테리어 니즈)
 
 ---
 
-## 🎨 1. 글로벌 디자인 토큰 (Global Design Tokens)
+## 🌈 2. 디자인 토큰 (Design Tokens)
 
-모든 색상 및 타이포그래피는 아래 토큰을 엄수해야 합니다.
+모든 색상 및 타이포그래피는 아래 토큰을 기준으로 사용되어야 합니다.
 
-### A. 컬러 팔레트 (Color Palette)
-| 토큰명 | 역할 | Hex Code | 용도 |
+### 2.1. Color Palette
+| 토큰명 | Hex Code | 용도 | 비고 |
 | :--- | :--- | :--- | :--- |
-| `$color-sage-green-primary` | **안정/통제** | `#4A7C6B` | 성공 상태, 배경 하이라이트, Clarity 영역 강조. |
-| `$color-terracotta-accent` | **경고/행동** | `#D96A4F` | CTA 버튼, 불안 상태(Chaos) 시뮬레이션 강조, Premium 플랜 강조. |
-| `$color-chaos-red` | **불안/위험** | `#A32A2A` | 예산 초과 경고, 위험 시뮬레이션 (Chaos 상태). |
-| `$color-clarity-bg` | **기본/배경** | `#F7F6F2` | 기본 페이지 배경 (Stable Calm). |
-| `$color-text-dark` | **텍스트** | `#2C3E3C` | 본문 텍스트, 정량적 데이터 표기. |
+| `color-primary-sage` | `#4A7C69` | 주 액션, 안정성, 배경의 주요 강조색 | Stable Calm의 핵심 색상 |
+| `color-secondary-terra` | `#C96D4D` | 보조 강조, 긍정적 변화, 액센트 | 따뜻함과 깊이 부여 |
+| `color-chaos-alert` | `#E74C3C` | 위험, 경고, 재정적 불안정 시각화 | 'Chaos' 상태 표시 (경고색) |
+| `color-clarity-base` | `#F5F7F9` | 배경, 명료함, 데이터 영역의 기본 색상 | Clarity의 기반 |
+| `color-text-dark` | `#2C3E50` | 본문 텍스트, 신뢰감 있는 정돈된 톤 | |
+| `color-border-light` | `#D9D9D9` | 컴포넌트 경계선, 구분선 | |
 
-### B. 타이포그래피 (Typography)
-| 요소 | 폰트 | 크기 (px) | 두께 (Weight) | 용도 |
-| :--- | :--- | :--- | :--- | :--- |
-| H1 (제목) | Pretendard | 48 | Bold (700) | 랜딩 페이지 최상단 핵심 메시지 (Hero). |
-| H2 (섹션 제목) | Pretendard | 32 | SemiBold (600) | Features, Pricing 등 섹션 구분. |
-| Body (본문) | Pretendard | 16 | Regular (400) | 일반 설명 텍스트, 데이터 테이블. |
-| Data Value (수치) | Pretendard | 24 | Bold (700) | SI Index Gauge 내의 핵심 수치 ('0.01%'). |
+### 2.2. Typography
+**폰트 패밀리:** Pretendard (가독성 및 모던함 중시)
+**기본 설정:**
+*   `font-family`: Pretendard, sans-serif
+*   `base-size`: 16px
+*   `line-height`: 1.5
 
----
-
-## 📊 2. 핵심 컴포넌트 상세 스펙: SI Index Gauge
-
-**목표:** 사용자의 재정적 불안(Chaos)을 SH 서비스가 제공하는 정량적 통제감(Clarity)으로 시각적으로 전환하는 경험을 극대화합니다.
-
-**구현 목표:** '예산 초과 확률 0.01% 통제'라는 메시지를 가장 신뢰감 있고 직관적으로 전달.
-
-### A. 구조 및 레이아웃
-*   **레이아웃:** Horizontal Gauge (수평 게이지) 형태.
-*   **크기:** `width: 100%`, `height: 80px`.
-*   **상태 표시:** 게이지의 중앙에 실시간 데이터 값(예: "0.01%")을 Data Value 폰트 크기로 오버레이 표시.
-
-### B. 상태별 시각적 정의
-| 상태 | 데이터 범위 | 시각적 표현 | 컬러 토큰 | 시각적 의미 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Chaos (불안)** | > 1% (시뮬레이션) | 게이지 바가 붉은 영역을 침범하며, 붉은색 경고 아이콘(⚠️) 표시. | `$color-chaos-red` | 통제력 상실, 위험 발생. |
-| **Transitional (전환)** | 0.1% ~ 1% | 게이지 바가 노란색 영역에 머무르며, 경고/주의 아이콘(🟡) 표시. | `$color-terracotta-accent` | 주의 필요, 관리 필요. |
-| **Clarity (통제)** | $\le$ 0.01% | 게이지 바가 Sage Green 영역에 안정적으로 머물고, 체크 아이콘(✅) 표시. | `$color-sage-green-primary` | 완벽한 통제, 안정적인 예측 가능성. |
-
-**[개발 참고사항]**
-SI Index Gauge는 랜딩 페이지의 **Hero 섹션**과 **Pricing 섹션**에서 핵심적인 신뢰 유도 요소로 사용되어야 합니다.
+**사이즈 스케일:**
+| 토큰명 | 크기 (px) | 용도 | Weight |
+| :--- | :--- | :--- | :--- |
+| `font-h1` | 48px | 메인 헤드라인 (USP 강조) | Bold (700) |
+| `font-h2` | 32px | 섹션 제목 | SemiBold (600) |
+| `font-body-lg` | 20px | 핵심 메시지, CTA 주변 설명 | Medium (500) |
+| `font-body-md` | 16px | 일반 본문 | Regular (400) |
+| `font-caption` | 12px | 보조 정보, 데이터 라벨 | Regular (400) |
 
 ---
 
-## 🗺️ 3. 랜딩 페이지 섹션별 가이드 (Landing Page Section Guide)
+## ⚙️ 3. 컴포넌트 스펙 (Component Specs)
 
-개발팀이 제공받은 파일 구조(`40_템플릿/developer/landing-kit/files/`)에 대한 최종 디자인 방향입니다.
+### 3.1. SI Index Gauge (핵심 컴포넌트)
+**목표:** '예산 초과 확률 0.01% 통제'를 가장 신뢰감 있고 직관적으로 전달.
+**구조:**
+1.  **Gauge Container:** `width: 100%`, `height: 150px`. 배경은 `color-clarity-base`.
+2.  **Value Display:** 현재 통제 수준을 숫자로 표시. (`font-h1` 적용).
+3.  **Visualization Arc:** 반원 형태의 그래프.
+    *   **Chaos State (경고):** 확률이 높을 때. Arc는 `color-chaos-alert`로 채워지며, 붉은색 경계선(`border: 2px solid #E74C3C`)이 강조됨.
+    *   **Clarity State (통제):** 확률이 낮을 때 (SH의 USP 영역). Arc는 `color-primary-sage`로 채워지며, 부드러운 안정감을 줌.
+4.  **Labeling:** Gauge 아래에 `0.01% 통제 달성`과 같은 핵심 메시지를 `font-body-lg`로 배치.
 
-### A. Hero.tsx (최상단 - 불안 해소)
-*   **목표:** 방문자의 '재정적 불안' (Chaos)을 즉시 인지시키고, SH가 그 해답임을 제시.
-*   **주요 요소:** H1 (48px, Bold) + SI Index Gauge (가장 크게 노출) + Primary CTA.
-*   **디자인 원칙:** 페이지의 70%는 '불안의 문제 제기'에 할애하고, 나머지 30%는 '통제감의 해답'을 SI Index Gauge로 증명.
+### 3.2. Pricing Card (가격 페이지)
+**목표:** Basic/Premium 플랜의 가치 차이를 '통제력'으로 시각화.
+**스타일:**
+*   **Card Background:** `color-clarity-base` (깨끗함).
+*   **Basic Plan:** `color-border-light` 경계선. 가격은 `color-text-dark`.
+*   **Premium Plan (Highlight):** `color-primary-sage` 배경의 미세한 그라데이션 또는 박스 쉐도우 적용. **"최대 통제력"** 문구 강조.
+*   **Feature List:** 각 기능 항목 옆에 작은 체크마크 아이콘 사용. 통제력 관련 기능(예: '실시간 초과율 예측')은 `color-secondary-terra`로 하이라이트 처리.
 
-### B. Features.tsx (핵심 기능 - 증거 제시)
-*   **목표:** SH가 어떻게 통제감을 제공하는지 정량적 데이터와 함께 설명.
-*   **주요 요소:** 각 기능 설명 옆에 작은 **'정량적 통제 지표'** (0.01% 등)를 시각적으로 강조 (Sage Green 사용).
-*   **톤앤매너:** 추측이 아닌, **"데이터 기반"**임을 지속적으로 강조.
-
-### C. Pricing.tsx (전환 유도 - 가치 확정)
-*   **목표:** Basic/Premium 플랜의 가치를 '최저가'가 아닌 '예측 가능한 통제감'으로 포지셔닝.
-*   **주요 요소:** Premium 플랜에 `$color-terracotta-accent`를 사용하여 주목도를 높이고, 해당 플랜이 제공하는 '통제감 범위'를 SI Index Gauge의 시뮬레이션 기능과 연결하여 설명.
-*   **CTA:** "예측 가능한 통제감 경험하기"와 같이 감정적 안정감을 담은 문구 사용.
+### 3.3. CTA Button (Call to Action)
+**목표:** 사용자의 불안감을 해소하는 '행동'으로 유도.
+**스펙:**
+*   **Primary CTA:** `color-primary-sage` 배경, `color-clarity-base` 텍스트. `padding: 14px 30px`. Hover 시 미세하게 밝아지며 안정적인 느낌을 줌.
+*   **Secondary CTA:** `color-secondary-terra` 테두리, 투명한 배경. '자세히 알아보기'와 같이 낮은 행동 의도의 CTA에 사용.
 
 ---
-**[Final Check]**
-*   **컬러/타이포:** 모든 요소는 지정된 토큰을 따릅니다.
-*   **메시지:** 모든 디자인 결정은 'Chaos $\rightarrow$ Clarity' 원칙에 의해 정당화됩니다.
-*   **컴포넌트:** SI Index Gauge는 모든 주요 섹션에서 핵심적인 증거로 기능합니다.
+## 📎 4. 인계 사항 (Developer Checklist)
+
+1.  **Design Tokens 구현:** 모든 UI 요소에 상기 토큰을 적용하여 디자인 일관성 확보.
+2.  **SI Index Gauge 구현:** Gauge 컴포넌트의 로직(Chaos $\rightarrow$ Clarity)과 시각적 상태 전환을 최우선으로 구현.
+3.  **KPI 추적 준비:** CTA 클릭률 및 저장률 추적을 위한 이벤트 레이어 마크업을 모든 CTA에 선행 적용.
+4.  **테스트 환경:** Sage Green/Terracotta가 주는 신뢰감 있는 분위기가 40~50대 주부 타겟에게 명확하게 전달되는지 UX 검증 필요.
