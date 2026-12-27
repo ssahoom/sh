@@ -468,11 +468,13 @@
         "designer"
       ],
       "createdAt": "2026-12-27T14:51:09.723Z",
-      "status": "pending",
+      "status": "done",
       "sessionDir": "2026-12-27T14-48",
       "nudges": 0,
       "priority": "normal",
-      "preAlarmsSent": []
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T14-48/_report.md\n- Designer: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스\n- 코다리: 확정된 디자인 스펙을 기반으로 SI Index Gauge 컴포넌트의 프로토타입을 Next.js 환경에서 구현하십시오. 특히, 예산 편차율($R$\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 🎨 Designer _(Lead Designer)_\n> 📋 **지시**: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스펙을 확정하고, 개발팀에 전달할 QA 기준 목록을 상세히 작성하십시오.\n> 🔧 **도구",
+      "completedAt": "2026-12-27T14:53:56.301Z"
     },
     {
       "id": "20261227145109-qfne",
@@ -483,11 +485,13 @@
         "designer"
       ],
       "createdAt": "2026-12-27T14:51:09.725Z",
-      "status": "pending",
+      "status": "done",
       "sessionDir": "2026-12-27T14-48",
       "nudges": 0,
       "priority": "normal",
-      "preAlarmsSent": []
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T14-48/_report.md\n- Designer: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스\n- 코다리: 확정된 디자인 스펙을 기반으로 SI Index Gauge 컴포넌트의 프로토타입을 Next.js 환경에서 구현하십시오. 특히, 예산 편차율($R$\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 🎨 Designer _(Lead Designer)_\n> 📋 **지시**: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스펙을 확정하고, 개발팀에 전달할 QA 기준 목록을 상세히 작성하십시오.\n> 🔧 **도구",
+      "completedAt": "2026-12-27T14:53:56.303Z"
     },
     {
       "id": "20261227145109-x4ne",
@@ -498,11 +502,13 @@
         "designer"
       ],
       "createdAt": "2026-12-27T14:51:09.726Z",
-      "status": "pending",
+      "status": "done",
       "sessionDir": "2026-12-27T14-48",
       "nudges": 0,
       "priority": "normal",
-      "preAlarmsSent": []
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T14-48/_report.md\n- Designer: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스\n- 코다리: 확정된 디자인 스펙을 기반으로 SI Index Gauge 컴포넌트의 프로토타입을 Next.js 환경에서 구현하십시오. 특히, 예산 편차율($R$\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 🎨 Designer _(Lead Designer)_\n> 📋 **지시**: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스펙을 확정하고, 개발팀에 전달할 QA 기준 목록을 상세히 작성하십시오.\n> 🔧 **도구",
+      "completedAt": "2026-12-27T14:53:56.305Z"
     },
     {
       "id": "20261227145109-qb16",
@@ -513,11 +519,13 @@
         "designer"
       ],
       "createdAt": "2026-12-27T14:51:09.729Z",
-      "status": "pending",
+      "status": "done",
       "sessionDir": "2026-12-27T14-48",
       "nudges": 0,
       "priority": "normal",
-      "preAlarmsSent": []
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T14-48/_report.md\n- Designer: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스\n- 코다리: 확정된 디자인 스펙을 기반으로 SI Index Gauge 컴포넌트의 프로토타입을 Next.js 환경에서 구현하십시오. 특히, 예산 편차율($R$\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 🎨 Designer _(Lead Designer)_\n> 📋 **지시**: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스펙을 확정하고, 개발팀에 전달할 QA 기준 목록을 상세히 작성하십시오.\n> 🔧 **도구",
+      "completedAt": "2026-12-27T14:53:56.306Z"
     },
     {
       "id": "20261227145109-g90f",
@@ -528,11 +536,13 @@
         "designer"
       ],
       "createdAt": "2026-12-27T14:51:09.731Z",
-      "status": "pending",
+      "status": "done",
       "sessionDir": "2026-12-27T14-48",
       "nudges": 0,
       "priority": "normal",
-      "preAlarmsSent": []
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T14-48/_report.md\n- Designer: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스\n- 코다리: 확정된 디자인 스펙을 기반으로 SI Index Gauge 컴포넌트의 프로토타입을 Next.js 환경에서 구현하십시오. 특히, 예산 편차율($R$\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 🎨 Designer _(Lead Designer)_\n> 📋 **지시**: 최종 목업 스펙(V5)에 따라, 'Chaos $\to$ Clarity' 전환 시각적 요소(컬러, 애니메이션 곡선, 임계값 UI)의 최종 디자인 스펙을 확정하고, 개발팀에 전달할 QA 기준 목록을 상세히 작성하십시오.\n> 🔧 **도구",
+      "completedAt": "2026-12-27T14:53:56.308Z"
     }
   ]
 }
