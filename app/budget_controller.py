@@ -1,59 +1,69 @@
-from typing import Dict, Any, List
+# app/budget_controller.py
+from typing import Dict, Any
+from pydantic import BaseModel
 
-# MAX_ACCEPTABLE_VARIANCE_RATE = 0.0001 (0.01%) 로 확정된 비즈니스 계약 준수
+# 💻 코다리: 핵심 원칙 준수. 절대 상수(Hardcode)는 환경 변수나 설정 파일을 통해 주입되어야 하지만,
+# 현재 MVP 초기 로직 검증을 위해 여기에 정의합니다.
+# MAX_ACCEPTABLE_VARIANCE_RATE = 0.0001 (0.01%)
 MAX_ACCEPTABLE_VARIANCE_RATE: float = 0.0001
 
-class BudgetController:
+class FinancialData(BaseModel):
     """
-    SH의 핵심 USP인 예산 통제 로직을 관리하는 컨트롤러.
-    모든 계산은 단일 책임 원칙(SRP)에 따라 이 클래스에 캡슐화된다.
+    재정 상태 데이터를 정의합니다.
     """
+    budgeted_amount: float
+    actual_spent_amount: float
 
-    def __init__(self, project_budget: float, current_spend: float, estimated_variance: float = 0.0):
-        """
-        초기 예산 및 현재 지출 상태를 설정합니다.
-        :param project_budget: 전체 프로젝트 예산 (원).
-        :param current_spend: 현재까지 지출된 금액 (원).
-        :param estimated_variance: 추정되는 변동 금액 (원).
-        """
-        if project_budget <= 0 or current_spend < 0:
-            raise ValueError("Budget and spend must be non-negative.")
-            
-        self.project_budget = project_budget
-        self.current_spend = current_spend
-        self.estimated_variance = estimated_variance
+class VarianceStatus(BaseModel):
+    """
+    SI Index Gauge의 상태를 정의합니다.
+    """
+    variance_rate: float
+    is_in_control: bool
+    status_color: str # 'Terracotta Red' 또는 'Sage Green'
 
-    def calculate_budget_variance_rate(self) -> float:
-        """
-        현재 예산 대비 총 변동률(Variance Rate)을 계산합니다.
-        변동률 = (현재 지출 + 추정 변동) / 전체 예산
-        """
-        total_projected_cost = self.current_spend + self.estimated_variance
+def calculate_variance_and_status(data: FinancialData) -> VarianceStatus:
+    """
+    주어진 재정 데이터로 예산 편차율을 계산하고 통제 상태를 판별합니다.
+    SRP 준수: 오직 계산 및 상태 판별에만 집중합니다.
+    """
+    # 1. 편차율 계산: |실제 지출 - 예산액| / 예산액
+    # 예산액이 0일 경우 나눗셈 에러 방지 (가드)
+    if data.budgeted_amount <= 0:
+        return VarianceStatus(
+            variance_rate=0.0, 
+            is_in_control=True, 
+            status_color="Sage Green" # 예산 설정 안됨 = 통제 가능하다고 가정
+        )
         
-        if self.project_budget == 0:
-            return float('inf') if total_projected_cost > 0 else 0.0
-            
-        return total_projected_cost / self.project_budget
+    variance_rate = abs(data.actual_spent_amount - data.budgeted_amount) / data.budgeted_amount
+    
+    # 2. 통제 상태 판별
+    is_in_control = variance_rate <= MAX_ACCEPTABLE_VARIANCE_RATE
+    
+    # 3. 상태 컬러 반환 (Designer 계약 준수)
+    status_color = "Sage Green" if is_in_control else "Terracotta Red"
+    
+    return VarianceStatus(
+        variance_rate=variance_rate, 
+        is_in_control=is_in_control, 
+        status_color=status_color
+    )
 
-    def check_budget_control(self) -> bool:
-        """
-        계산된 변동률이 SH가 보장하는 최대 허용치(0.0001)를 초과하는지 검증합니다.
-        이 함수는 시스템의 핵심 신뢰성(Clarity)을 결정합니다.
-        """
-        variance_rate = self.calculate_budget_variance_rate()
-        
-        # 편차율이 0.0001 이하일 때만 통제(Control) 상태로 간주합니다.
-        return variance_rate <= MAX_ACCEPTABLE_VARIANCE_RATE
-
-    def get_status_message(self) -> Dict[str, Any]:
-        """
-        현재 예산 상태를 요약한 데이터를 반환합니다.
-        """
-        variance_rate = self.calculate_budget_variance_rate()
-        is_controlled = self.check_budget_control()
-        
-        return {
-            "variance_rate": round(variance_rate, 8),
-            "is_controlled": is_controlled,
-            "message": "예산 통제 상태가 안정적입니다." if is_controlled else "예산 초과 위험 감지 (Chaos 상태)"
-        }
+# 💻 코다리 검증: 이 함수는 순수 로직이므로 테스트가 용이합니다.
+# 예시 테스트 케이스를 추가하여 코드의 견고성을 확인합니다.
+# if __name__ == "__main__":
+#     # Case 1: 완벽하게 통제됨 (0.0000)
+#     data_ok = FinancialData(budgeted_amount=1000.0, actual_spent_amount=1000.0)
+#     status_ok = calculate_variance_and_status(data_ok)
+#     print(f"OK Test (0.0%): {status_ok.json()}")
+# 
+#     # Case 2: 통제 범위 내 (0.00005 < 0.0001)
+#     data_close = FinancialData(budgeted_amount=1000.0, actual_spent_amount=1000.005)
+#     status_close = calculate_variance_and_status(data_close)
+#     print(f"Close Test (OK): {status_close.json()}")
+# 
+#     # Case 3: 통제 범위 초과 (0.001 > 0.0001) -> Chaos 발생
+#     data_fail = FinancialData(budgeted_amount=1000.0, actual_spent_amount=1010.0)
+#     status_fail = calculate_variance_and_status(data_fail)
+#     print(f"Fail Test (Chaos): {status_fail.json()}")
