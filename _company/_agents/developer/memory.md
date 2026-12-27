@@ -392,3 +392,6 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-27] 확정된 SI Index Gauge 컴포넌트(Next.js)를 MVP 랜딩 페이지 목업 구조에 통합하십시오. 컴포넌트가 페이지 흐름에 자연스럽게 녹아들도록 코딩하고, 통합된 후의 초기 로딩 성능을 모니터링하며 테스트 환경을 준비하십시오. → 산출물 sessions/2026-12-27T15-18/developer.md
 - [2026-12-27] SI Index Gauge 로직에 대한 성능 스트레스 테스트를 즉시 수행하고, 핵심 USP의 신뢰도를 담보하기 위해 응답 시간 지표(P95)가 300ms 미만임을 엄격하게 검증하고 보고서를 작성하십시오. → 산출물 sessions/2026-12-27T15-48/developer.md
 - [2026-12-27] SI Index Gauge 컴포넌트 프로토타입에 대한 부하 및 스트레스 테스트를 즉시 수행하고, P95 응답 시간이 300ms 미만임을 검증하는 테스트 리포트를 작성하십시오. → 산출물 sessions/2026-12-27T16-33/developer.md
+- [2026-12-27] 디자이너가 제공한 Campaign B 목업 스펙을 기반으로, SI Index Gauge 컴포넌트의 코드 구현(특히 Chaos $	o$ Clarity 전환 로직)이 최종 디자인 스펙(V2.0) 및 성능 기준(P95 응답 시간 300ms 미만)을 준수하는지 기술적 최종 QA를 수행하고 코드 안정성을 검증하십시오. → 산출물 sessions/2026-12-27T19-33/developer.md
+- [2026-12-27] Designer가 확정한 Clarity 상태(0.01%, Static)의 V5.1 디자인 스펙을 기준으로, 탐색된 5개 IndexGauge.tsx 파일의 코드를 심층적으로 분석하십시오. P95 응답 시간 300ms 미만 성능 기준과 스펙 준수 여부를 기술적으로 비교 검증하고, 검증 결과를 상세 보고서로 작성하십시오. → 산출물 sessions/2026-12-27T19-48/developer.md
+- [2026-12-27] 탐색된 5개 IndexGauge.tsx 파일(components/SIIndexGauge.tsx, mvp_landing_page/frontend/src/components/SIIndexGauge.tsx, src/components/SIIndexGauge.tsx, src/components/ui/SIIndexGauge.tsx, _company/_agents/developer/tools/landing-kit/src/components/SIIndexGauge.tsx)의 코드를 모두 읽고, V5.1 디자인 스펙(Clarity 상태, Stat
