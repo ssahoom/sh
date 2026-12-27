@@ -458,6 +458,81 @@
       "preAlarmsSent": [],
       "evidence": "완료: sessions/2026-12-27T13-03/_report.md\n- 코다리: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능\n- Designer: developer가 작성한 SI Index Gauge FSD를 검토하고, 정의된 로직에 따라 Index가 'Chaos' 상태(High Devia\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 💻 코다리 _(시니어 풀스택 엔지니어)_\n> 📋 **지시**: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능 명세서(FSD) 초안을 작성하십시오. 사용자의 입력 데이터(인테리어 항목, 비용 범위 등)와 Ga",
       "completedAt": "2026-12-27T13:08:01.214Z"
+    },
+    {
+      "id": "20261227145109-be7x",
+      "title": "**편차율 계산:** $R = \\frac{|C - B|}{B}$ 공식이 정확히 구현되었는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T14:51:09.723Z",
+      "status": "pending",
+      "sessionDir": "2026-12-27T14-48",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20261227145109-qfne",
+      "title": "**임계값 분기:** $R > 1.5\\%$, $0.01\\% < R \\le 1.5\\%$, $R \\le 0.01\\%$ 세 가지 상태가 정확히 분기되어 UI가 변경되는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T14:51:09.725Z",
+      "status": "pending",
+      "sessionDir": "2026-12-27T14-48",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20261227145109-x4ne",
+      "title": "**상태 전환:** $R$ 값이 임계값을 넘나들 때, 상태 전환이 즉시 발생하며 로직에 오류가 없는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T14:51:09.726Z",
+      "status": "pending",
+      "sessionDir": "2026-12-27T14-48",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20261227145109-qb16",
+      "title": "**색상 정확도:** Chaos 상태의 Terracotta Red (`#C93737`) 및 Clarity 상태의 Sage Green (`#4F7942`)이 디자인 스펙과 픽셀 단위로 일치하는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T14:51:09.729Z",
+      "status": "pending",
+      "sessionDir": "2026-12-27T14-48",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20261227145109-g90f",
+      "title": "**Chaos 불안정성:** Chaos 상태에서 게이지 또는 주요 컴포넌트에 1.5px $\\sim$ 3.0px 범위의 미세하고 무작위적인 Jitter/Shake 애니메이션이 의도대로 적용되는가? (단순 떨림이 아닌, 불안정성 표현)",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T14:51:09.731Z",
+      "status": "pending",
+      "sessionDir": "2026-12-27T14-48",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
     }
   ]
 }

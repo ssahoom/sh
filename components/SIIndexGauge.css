@@ -1,0 +1,75 @@
+/* 🎨 CSS Design Spec V5 기반 스타일링 */
+
+/* --- 1. Base Container Setup --- */
+.gauge-container {
+  width: 100%;
+  height: 40px;
+  background-color: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  /* 🔄 상태 전환 애니메이션: 1.2초 (Designer Spec) */
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+
+/* --- 2. Gauge Bar --- */
+.gauge-bar {
+  height: 100%;
+  background-color: #888888; /* Neutral Default */
+  transition: background-color 1.2s ease-out;
+  position: relative;
+}
+
+/* --- 3. State Specific Colors (Designer Spec V5) --- */
+.gauge-container.chaos .gauge-bar {
+  background-color: #C93737; /* Terracotta Red */
+  /* 🐛 Chaos 불안정성 (Jitter/Shake) 애니메이션 적용 */
+  animation: jitter 0.2s infinite; 
+}
+
+.gauge-container.clarity .gauge-bar {
+  background-color: #4F7942; /* Sage Green */
+  /* 안정화 상태 */
+}
+
+.gauge-container.warning .gauge-bar {
+  background-color: #FFD700; /* Warning Gold/Amber */
+}
+
+/* --- 4. Display Elements --- */
+.gauge-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.gauge-value {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.gauge-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.gauge-metric {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* --- 5. JITTER/SHAKE Keyframes (Chaos State Visualization) --- */
+@keyframes jitter {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5px, 0); }
+  40% { transform: translate(1.5px, 0); }
+  60% { transform: translate(-1.5px, 0); }
+  80% { transform: translate(1.5px, 0); }
+  100% { transform: translate(0, 0); }
+}
