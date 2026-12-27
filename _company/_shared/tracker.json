@@ -407,6 +407,57 @@
       "preAlarmsSent": [],
       "evidence": "완료: sessions/2026-12-25T08-18/_report.md\n- Writer: 40~50대 주부 타겟의 인테리어 결정 스트레스(Chaos)와 불확실성을 해소하는 '통제감' 강조 카피 5가지와, 이를 시각적으로 보여줄 수 있\n- Instagram: Writer가 작성한 릴스 스크립트 3가지를 기반으로, 타겟층의 '저장률(Save Rate)'을 극대화할 수 있는 구체적인 릴스 포스팅 계획(최\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### ✍️ Writer _(Copywriter)_\n> 📋 **지시**: 40~50대 주부 타겟의 인테리어 결정 스트레스(Chaos)와 불확실성을 해소하는 '통제감' 강조 카피 5가지와, 이를 시각적으로 보여줄 수 있는 릴스 스크립트 초안 3가지를 작성하십시오. 모든 카피는 '예측 가능한 비용 통제' USP에 집",
       "completedAt": "2026-12-25T08:24:17.755Z"
+    },
+    {
+      "id": "20261227130649-y05q",
+      "title": "색상 전환: Terracotta Red $\\to$ Sage Green (1.2s, Easing 적용)",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T13:06:49.124Z",
+      "status": "done",
+      "sessionDir": "2026-12-27T13-03",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T13-03/_report.md\n- 코다리: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능\n- Designer: developer가 작성한 SI Index Gauge FSD를 검토하고, 정의된 로직에 따라 Index가 'Chaos' 상태(High Devia\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 💻 코다리 _(시니어 풀스택 엔지니어)_\n> 📋 **지시**: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능 명세서(FSD) 초안을 작성하십시오. 사용자의 입력 데이터(인테리어 항목, 비용 범위 등)와 Ga",
+      "completedAt": "2026-12-27T13:08:01.211Z"
+    },
+    {
+      "id": "20261227130649-1opl",
+      "title": "애니메이션: Chaos 상태 진동 $\\to$ Clarity 상태 정적 안착",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T13:06:49.126Z",
+      "status": "done",
+      "sessionDir": "2026-12-27T13-03",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T13-03/_report.md\n- 코다리: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능\n- Designer: developer가 작성한 SI Index Gauge FSD를 검토하고, 정의된 로직에 따라 Index가 'Chaos' 상태(High Devia\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 💻 코다리 _(시니어 풀스택 엔지니어)_\n> 📋 **지시**: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능 명세서(FSD) 초안을 작성하십시오. 사용자의 입력 데이터(인테리어 항목, 비용 범위 등)와 Ga",
+      "completedAt": "2026-12-27T13:08:01.213Z"
+    },
+    {
+      "id": "20261227130649-uvti",
+      "title": "UX: 전환 시점의 '통제 획득'을 시각적 Glow 효과로 증명.",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2026-12-27T13:06:49.127Z",
+      "status": "done",
+      "sessionDir": "2026-12-27T13-03",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2026-12-27T13-03/_report.md\n- 코다리: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능\n- Designer: developer가 작성한 SI Index Gauge FSD를 검토하고, 정의된 로직에 따라 Index가 'Chaos' 상태(High Devia\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 💻 코다리 _(시니어 풀스택 엔지니어)_\n> 📋 **지시**: MVP의 핵심 USP인 '0.01% 예산 편차율'을 계산하고 이를 'SI Index'로 환산하는 정확한 수학적 모델 및 알고리즘을 정의하는 기능 명세서(FSD) 초안을 작성하십시오. 사용자의 입력 데이터(인테리어 항목, 비용 범위 등)와 Ga",
+      "completedAt": "2026-12-27T13:08:01.214Z"
     }
   ]
 }
