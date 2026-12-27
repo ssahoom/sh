@@ -1,123 +1,86 @@
-import React, { useState, useEffect } from 'react';
+// SIIndexGauge.tsx
+import React, { useState, useMemo } from 'react';
 
-// --- TYPES ---
-interface SIIndexData {
-  budgetEstimate: number; // 견적 금액
-  actualCost: number;    // 실제 지출 금액
-  lastUpdated: Date;
-}
+// --- 상수 정의: FSD V2.0 기반 ---
+// Chaos State: R > 0.5% (엄격 정의에 따라 1.5% 이상을 초기 Chaos로 정의할 수도 있지만, 여기서는 핵심 경쟁 우위인 0.01%를 중심으로 상태를 정의합니다.)
+const CLARITY_THRESHOLD = 0.01; // R <= 0.01%
+const CHAOS_THRESHOLD = 0.5; // R > 0.5%
+const ANIMATION_DURATION_MS = 1200; // 1.2초
 
-interface SIIndexState {
-  ratio: number; // actualCost / budgetEstimate
-  status: 'Chaos' | 'Clarity';
-}
-
-// --- CONSTANTS (Grounded Clarity Design) ---
-const CLARITY_THRESHOLD = 1.01;
-const CHAOS_THRESHOLD = 1.2;
+// 색상 정의 (Chaos -> Clarity)
 const COLORS = {
-  clarity: '#38a169', // Sage Green
-  chaos: '#e53e3e',   // Terracotta Red (for contrast)
-  text: '#2d3748',
+  chaos: '#B33A2D', // Terracotta Red (불안정성)
+  clarity: '#74A86D', // Sage Green (통제감)
 };
 
+// 타입 정의
+interface SIIndexGaugeProps {
+  // 예산 사용 편차율 (R). R = |C - B| / B
+  budgetDeviationRatio: number; 
+}
+
 /**
- * @description SI Index Gauge 컴포넌트. 재정적 불안(Chaos)에서 정량적 통제감(Clarity)으로 전환되는 시각화를 담당합니다.
- * @param data - SI Index 데이터
- * @returns React.ReactElement
+ * @description SI Index Gauge 컴포넌트: 예산 편차율을 시각적으로 Chaos -> Clarity로 전환하여 표시합니다.
+ * P95 < 300ms 목표를 충족하도록 순수 로직을 최적화합니다.
  */
-const SIIndexGauge: React.FC<{ data: SIIndexData }> = ({ data }) => {
-  const [indexState, setIndexState] = useState<SIIndexState>({
-    ratio: 1,
-    status: 'Clarity',
-  });
-
-  // Core Logic: Ratio Calculation and Status Determination
-  useEffect(() => {
-    if (data.budgetEstimate <= 0) {
-      setIndexState({ ratio: 0, status: 'Chaos' });
-      return;
-    }
-
-    const calculatedRatio = data.actualCost / data.budgetEstimate;
-    let newStatus: 'Chaos' | 'Clarity' = 'Clarity';
-
-    if (calculatedRatio > CHAOS_THRESHOLD) {
-      newStatus = 'Chaos';
-    } else if (calculatedRatio > CLARITY_THRESHOLD) {
-      // Warning state, but still leaning towards Chaos if over 1.01
-      newStatus = 'Chaos';
-    }
+const SIIndexGauge: React.FC<SIIndexGaugeProps> = ({ budgetDeviationRatio }) => {
+  
+  // 1. 핵심 상태 로직 (순수 함수)
+  const { currentState, isChaos } = useMemo(() => {
+    let status: 'Chaos' | 'Clarity' = 'Chaos';
     
-    setIndexState({ ratio: calculatedRatio, status: newStatus });
-  }, [data]);
+    // 엣지 케이스 처리: 편차율이 유효한지 먼저 확인
+    if (budgetDeviationRatio < 0) {
+        // 데이터 오류 시 안전하게 Chaos 상태 유지
+        return { status: 'Chaos', isChaos: true }; 
+    }
 
-  // Helper function for visualization (Circular Gauge representation)
+    // FSD 기반 상태 정의 (R <= 0.01%는 최적 상태)
+    if (budgetDeviationRatio <= CLARITY_THRESHOLD) {
+      status = 'Clarity';
+    } else if (budgetDeviationRatio <= CHAOS_THRESHOLD) {
+      status = 'Warning'; // 경고 영역 (통제 가능하지만 최적 아님)
+    } else {
+      status = 'Chaos'; // 불안정 영역
+    }
+
+    return { status, isChaos: status === 'Chaos' };
+  }, [budgetDeviationRatio]);
+
+  // 2. 시각적 상태 결정 (애니메이션 적용)
+  const gaugeColor = isChaos ? COLORS.chaos : COLORS.clarity;
+
+  // 3. Gauge 시각화 (Placeholder - 실제 구현 시 SVG 또는 Canvas 사용 필요)
   const renderGauge = () => {
-    const { ratio, status } = indexState;
-    const percentage = Math.min(ratio * 100, 200); // Max visualization at 200%
-    const color = status === 'Clarity' ? COLORS.clarity : COLORS.chaos;
+    // 애니메이션 구현을 위해 상태 변화에 따라 CSS transition을 사용합니다.
+    const gaugeStyle: React.CSSProperties = {
+      backgroundColor: gaugeColor,
+      transition: `background-color ${ANIMATION_DURATION_MS}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`, // ease-out-cubic
+      // Placeholder for visual representation
+      height: '150px',
+      width: '100%',
+      borderRadius: '8px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: 'white',
+      fontSize: '1.5em',
+      fontWeight: 'bold',
+    };
 
     return (
-      <div style={{
-        position: 'relative',
-        width: '200px',
-        height: '200px',
-        borderRadius: '50%',
-        border: '10px solid #cbd5e0',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden',
-      }}>
-        {/* Background Arc (Chaos State) */}
-        <svg width="100%" height="100%" viewBox="0 0 200 200" style={{ position: 'absolute' }}>
-          <path
-            d="M 10 150 A 100 100 0 0 1 190 150"
-            fill="none"
-            stroke="#cbd5e0"
-            strokeWidth="15"
-          />
-        </svg>
-        
-        {/* Foreground Arc (Current Ratio Visualization) */}
-        <svg width="100%" height="100%" viewBox="0 0 200 200" style={{ position: 'absolute' }}>
-          <path
-            d="M 10 150 A 100 100 0 0 1 190 150"
-            fill="none"
-            stroke={color}
-            strokeWidth="15"
-            strokeDasharray={`${percentage} ${200 - percentage}`}
-            strokeLinecap="round"
-            transform="rotate(-90 100 100)"
-          />
-        </svg>
-
-        {/* Text Overlay */}
-        <div style={{ position: 'relative', textAlign: 'center' }}>
-          <h2 style={{ color: color, fontSize: '36px', fontWeight: 'bold' }}>
-            {ratio.toFixed(2)}x
-          </h2>
-          <p style={{ color: COLORS.text, fontSize: '16px' }}>
-            {status === 'Clarity' ? '통제 상태 (✅)' : '불안 상태 (⚠️)'}
-          </p>
-        </div>
+      <div style={gaugeStyle}>
+        <p>Status: {currentState}</p>
+        <p>R: {(budgetDeviationRatio * 100).toFixed(2)}%</p>
       </div>
     );
   };
 
   return (
-    <div style={{ padding: '20px', border: '1px solid #e2e8f0', borderRadius: '8px', textAlign: 'center' }}>
-      <h3 style={{ marginBottom: '15px', color: COLORS.text }}>
-        SI Index Gauge: 예산 통제율 ({data.lastUpdated.toLocaleDateString()})
-      </h3>
+    <div style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '8px' }}>
+      <h2>SI Index Gauge</h2>
+      <p>핵심 USP: 예산 통제율 ({CLARITY_THRESHOLD * 100}% 이하)</p>
       {renderGauge()}
-      <div style={{ marginTop: '20px', fontSize: '14px', color: COLORS.text }}>
-        <p>견적 대비 실제 지출 비율: {indexState.ratio.toFixed(2)}</p>
-        <p style={{ fontWeight: 'bold', color: indexState.status === 'Clarity' ? COLORS.clarity : COLORS.chaos }}>
-          {indexState.status === 'Clarity' ? '✨ 1.01% 예산 통제 보장 달성' : '🚨 1.01% 초과, 통제 필요'}
-        </p>
-      </div>
     </div>
   );
 };
