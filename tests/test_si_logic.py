@@ -1,48 +1,55 @@
-import pytest
-from src.si_logic import calculate_variance_rate, determine_si_index_status, MAX_ACCEPTABLE_VARIANCE
+import unittest
+from app.budget_controller import BudgetController, MAX_ACCEPTABLE_VARIANCE_RATE
 
-# --- calculate_variance_rate 테스트 ---
-def test_variance_rate_within_bounds():
-    """예산과 실제 비용이 근접할 때 편차율이 올바르게 계산되는지 검증"""
-    budget = 1000.0
-    actual_cost = 1000.00005 # 0.00005 편차 (0.005% 이내)
-    expected_variance = 0.00005 / 1000.0
-    assert calculate_variance_rate(budget, actual_cost) == pytest.approx(expected_variance)
+class TestBudgetController(unittest.TestCase):
+    """
+    BudgetController의 핵심 로직(계산, 통제)이 요구사항을 충족하는지 검증합니다.
+    """
 
-def test_variance_rate_high_variance():
-    """편차율이 클 때 올바르게 계산되는지 검증"""
-    budget = 100.0
-    actual_cost = 150.0 # 50% 편차
-    assert calculate_variance_rate(budget, actual_cost) == pytest.approx(0.5)
+    def test_01_perfect_control(self):
+        """
+        예산 초과가 전혀 없는 완벽한 통제 상태를 테스트합니다. (Clarity State)
+        """
+        # 예산 100,000,000원, 지출 0원, 변동 0원
+        controller = BudgetController(project_budget=100000000.0, current_spend=0.0, estimated_variance=0.0)
+        self.assertTrue(controller.check_budget_control(), "완벽한 통제 상태에서 실패해야 함")
+        self.assertAlmostEqual(controller.calculate_budget_variance_rate(), 0.0, places=8)
 
-def test_variance_rate_zero_variance():
-    """편차율이 0일 때 검증"""
-    budget = 500.0
-    actual_cost = 500.0
-    assert calculate_variance_rate(budget, actual_cost) == pytest.approx(0.0)
+    def test_02_borderline_control(self):
+        """
+        최대 허용치(0.0001) 경계선 상의 통제 상태를 테스트합니다.
+        (0.0001 * 100,000,000 = 10,000원)
+        """
+        # 예산 100,000,000원, 지출 10,000원, 변동 0원
+        controller = BudgetController(project_budget=100000000.0, current_spend=10000.0, estimated_variance=0.0)
+        # 경계선은 허용 범위 내여야 합니다.
+        self.assertTrue(controller.check_budget_control(), "경계선 상의 통제 상태에서 통과해야 함")
+        self.assertAlmostEqual(controller.calculate_budget_variance_rate(), 0.0001, places=8)
 
-def test_variance_rate_invalid_budget():
-    """예산이 0 또는 음수일 때 ValueError가 발생하는지 검증"""
-    with pytest.raises(ValueError) as excinfo:
-        calculate_variance_rate(0, 100)
-    assert "Budget must be positive." in str(excinfo.value)
+    def test_03_chaos_state_exceeded(self):
+        """
+        최대 허용치(0.0001)를 초과하는 Chaos 상태를 테스트합니다.
+        (0.0001 * 100,000,000 = 10,000원. 10,001원 지출)
+        """
+        # 예산 100,000,000원, 지출 10,001원, 변동 0원
+        controller = BudgetController(project_budget=100000000.0, current_spend=10001.0, estimated_variance=0.0)
+        self.assertFalse(controller.check_budget_control(), "초과 상태에서 통제 실패해야 함 (Chaos)")
+        self.assertGreater(controller.calculate_budget_variance_rate(), MAX_ACCEPTABLE_VARIANCE_RATE)
 
-# --- determine_si_index_status 테스트 ---
-@pytest.mark.parametrize("budget, actual_cost, expected_status, expected_variance", [
-    # 1. Clarity (<= 0.01%)
-    (1000.0, 1000.00005, "Clarity", 0.00005 / 1000.0), 
-    (500.0, 500.0, "Clarity", 0.0), 
-    
-    # 2. Transition (0.01% < variance < 0.1%)
-    (1000.0, 1010.0, "Transition", 0.01), # 1% 편차
-    (1000.0, 1099.99, "Transition", 0.09999), # 9.999% 편차
-    
-    # 3. Chaos (>= 0.1%)
-    (1000.0, 1100.0, "Chaos", 0.1), # 10% 편차
-    (100.0, 200.0, "Chaos", 1.0) # 100% 편차
-])
-def test_si_index_status_scenarios(budget, actual_cost, expected_status, expected_variance):
-    """모든 핵심 상태 전환 시나리오를 검증합니다."""
-    status, actual_variance = determine_si_index_status(budget, actual_cost)
-    assert status == expected_status
-    assert actual_variance == pytest.approx(expected_variance)
+    def test_04_high_variance_with_estimation(self):
+        """
+        추정 변동이 포함되었을 때, 통제 불가능한 상태를 테스트합니다.
+        """
+        # 예산 100,000,000원, 지출 5,000원, 추정 변동 10,001원
+        controller = BudgetController(project_budget=100000000.0, current_spend=5000.0, estimated_variance=10001.0)
+        self.assertFalse(controller.check_budget_control(), "추정 변동으로 인해 통제 불가능해야 함")
+
+    def test_05_invalid_input(self):
+        """
+        입력 값이 음수일 때 예외 처리가 올바른지 확인합니다.
+        """
+        with self.assertRaises(ValueError):
+            BudgetController(project_budget=-100.0, current_spend=0.0)
+
+if __name__ == '__main__':
+    unittest.main()
