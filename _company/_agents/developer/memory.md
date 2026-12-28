@@ -410,3 +410,5 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-28] Designer가 인계한 'Final_SH_SI_Index_Gauge_Handoff_V2.0.md' 스펙을 기반으로, '0.01% 예산 통제' 로직을 구현하는 SI Index Gauge 컴포넌트 코딩을 즉시 착수하십시오. P95 < 300ms 성능 목표를 반드시 준수하며, 핵심 로직 구현을 최우선으로 진행하십시오. → 산출물 sessions/2026-12-28T10-03/developer.md
 - [2026-12-28] 최종 승인된 'SI Index Gauge 디자인 시스템 인계 가이드(V2.0)'를 기반으로, 핵심 시각화 컴포넌트의 실제 코드 구현 및 초기 통합 작업을 시작하십시오. 이 과정에서 API 연결 및 테스트를 진행하고, 완성된 코드베이스를 Git에 체크인하십시오. → 산출물 sessions/2026-12-28T12-48/developer.md
 - [2026-12-28] 탐색된 SIIndexGauge 컴포넌트 파일 중 핵심 구현 파일(src/components/SIIndexGauge.tsx)을 읽어 현재 코드 구조, 로직 흐름, 그리고 컴포넌트의 상태를 분석하십시오. 또한, QA_SIIndexGauge_Final_Design_Brief.md를 참조하여 구현된 코드가 '0.01% 예산 통제'라는 핵심 USP와 디자인 스펙을 충족하는지 검증하십시오. → 산출물 sessions/2026-12-28T13-03/developer.md
+- [2026-12-28] Final_SIIndex_Signoff_Brief.md를 기반으로 SI Index Gauge 컴포넌트의 프로토타입 구현을 즉시 시작하십시오. 핵심 로직 구현 시 성능 목표인 P95 < 300ms를 충족시키는지 검증하고, V2.0 가이드라인에 따른 기능적/시각적 QA(Quality Assurance)를 수행하십시오. → 산출물 sessions/2026-12-28T16-18/developer.md
+- [2026-12-28] 핵심 USP인 '0.01% 예산 통제' 기능을 구현하고, 시스템 성능 목표(P95 < 300ms)를 충족하는지 집중적으로 디버깅 및 테스트를 진행하십시오. 핵심 로직의 견고성을 최우선으로 검증해야 합니다. → 산출물 sessions/2026-12-28T17-03/developer.md
