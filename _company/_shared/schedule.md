@@ -1,5 +1,5 @@
 # 📋 통합 스케줄
-_업데이트: 2026. 12. 29. 오후 7:24:58_
+_업데이트: 2026. 12. 29. 오후 7:44:09_
 
 ## 🤖 에이전트 최근 활동
 ### 📺 레오
@@ -15,13 +15,13 @@ _업데이트: 2026. 12. 29. 오후 7:24:58_
 - [2026-12-29] Instagram 캠페인에 사용될 3가지 핵심 테마(BDI, AI 매칭, 만족도)에 맞는 고해상도 릴스 및 피드 목업을 제작하십시오. 40~50대 주부 타겟의 '결정 피로 해소'라는 톤앤매너를 반영하여, 불안감을 덜어주는 색감(Soft Mint/Deep Navy 등)을 중심으로 디자인 브리프를 최종 확정하십시오. → 산출물 sessions/2026-12-29T09-48/designer.md
 - [2026-12-29] Writer가 작성한 숏폼/롱폼 스크립트 2종을 활용하여, 40~50대 주부 타겟의 '예산 통제감 회복'을 극적으로 보여주는 고해상도 릴스/피드 목업을 제작하십시오. '0.01% 예산 통제'라는 핵심 USP가 시각적으로 가장 강력하게 전달되도록 Deep Navy와 Soft Mint 톤을 중심으로 디자인 브리프를 확정하고, 애니메이션/트랜지션 가이드라인을 포함하십시오. → 산출물 sessions/2026-12-29T10-18/designer.md
 ### 💻 코다리
-- [2026-12-29] PI Index Gauge 최종 디자인 시스템 인계 가이드(V2.0)를 바탕으로, 'predicted_budget_deviation_risk'를 구현하는 Core Matching API 컴포넌트를 코딩하고, P95 < 300ms 성능 목표를 만족하는지 검증하는 통합 테스트 스크립트를 작성하시오. → 산출물 sessions/2026-12-29T08-33/developer.md
 - [2026-12-29] PI Index Gauge의 핵심 지표인 `predicted_budget_deviation_risk` 계산 로직을 Core Matching API에 구현하고, P95 < 300ms 성능 목표를 충족하는지 검증하는 통합 테스트 스크립트를 작성하시오. → 산출물 sessions/2026-12-29T08-48/developer.md
 - [2026-12-29] PI Index Gauge 컴포넌트 및 Core Matching API의 기술 명세(Final_SH_SI_Index_Gauge_Handoff_V2.0.md, Final_SIIndex_Signoff_Brief.md 참고)를 기반으로, P95 < 300ms 성능 목표를 만족시키는 핵심 로직(`predicted_budget_deviation_risk` 계산 및 API 엔드포인트)의 구현을 시작하고, 단위 테스트(Unit Test)를 작성하여 구조적 안정성을 확보하십시오. → 산출물 sessions/2026-12-29T09-03/devel
+- [2026-12-29] Business 에이전트가 정의한 MVP 기능 세트와 Designer가 확정한 최종 디자인 사양(Deep Navy/Soft Mint)을 기반으로, Core Matching API의 구조적 안정성 및 P95 < 300ms 성능 목표를 충족하는 프로토타입 개발을 위한 상세 기술 명세서(Technical Specification Document) 초안을 작성하십시오. → 산출물 sessions/2026-12-29T10-33/developer.md
 ### 💼 현빈
-- [2026-12-29] MVP 성공 KPI(매칭 성공률 85%, 유료 상담 전환율 20% 이상) 달성을 위한 최종 가격 티어와 이중 수익화 모델(거래 수수료 + 유료 상담)을 확정하십시오. 특히 40~50대 주부 타겟이 체감하는 '재정적 통제감(BDI)'을 강조하는 설득 논리를 개발하십시오. → 산출물 sessions/2026-12-29T05-33/business.md
 - [2026-12-29] 40~50대 주부 타겟의 '간단 인테리어 매칭' 서비스에 대한 기존 3단계 가격 티어와 수익화 모델(BDI, PI Index 활용)이 목표 매출(월 3천만원) 달성에 적합한지 분석하고, KPI(매칭 성공률 85% 이상, 상담 예약 전환율 20% 이상) 달성을 위한 비즈니스 개선 방안 3가지를 제시하십시오. → 산출물 sessions/2026-12-29T07-18/business.md
 - [2026-12-29] 조사된 시장 데이터를 기반으로, '예산 통제감(BDI)'을 핵심 가치로 내세우는 SH 서비스의 초기 수익화 모델(예: 수수료 기반, 프리미엄 기능 구독 등) 2가지를 제시하고, 각 모델의 초기 KPI 및 예상 월 매출 기여도를 분석하십시오. → 산출물 sessions/2026-12-29T09-18/business.md
+- [2026-12-29] 확정된 디자인 브리프와 KPI (Save Rate 5%, CTR 2.5%)를 기준으로, Core Matching API의 MVP 범위(Scope)를 재검토하고, 목표 매출(월 3천만원) 달성에 필요한 최소 기능 세트(Minimum Viable Feature Set)를 정의하십시오. → 산출물 sessions/2026-12-29T10-33/business.md
 ### 📱 영숙
 - [2026-12-29] 최근 PI Index Gauge 컴포넌트 목업(V2.0) 및 Core Matching Flow 설계 완료를 바탕으로, 개발자(Developer)에게 전달할 '다음 행동 지침서(Next Action Brief)'를 작성하십시오. 핵심은 디자인 스펙(Deep Navy/Soft Mint, Chaos->Clarity 전환 UX)을 기반으로 PI Index Gauge 컴포넌트와 Core Matching Flow 프로토타입 구현을 위한 구체적인 Technical Requirements와 우선순위 목록을 포함하는 것입니다. → 산출물 sessi
 - [2026-12-29] 지난 24시간 동안의 모든 로그, 회사 목표, 에이전트 활동 내역(YouTube, Instagram, Designer, Researcher 등)을 심층적으로 분석하십시오. 현재 가장 중요하고 미완료된 핵심 과제(MVP 개발, 마케팅 캠페인 최적화, API 구현 등)를 식별하고, 이를 달성하기 위한 가장 논리적이고 시급한 다음 단계 작업 1개를 구체적으로 결정하여 보고하십시오. → 산출물 sessions/2026-12-29T07-03/secretary.md
