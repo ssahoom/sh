@@ -416,3 +416,6 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-29] Business가 제시한 프로모션 전략을 기반으로, Basic 티어 고객 유입을 위한 간단한 랜딩 페이지(Landing Page) 프로토타입을 설계하고, 가격 정보와 CTA를 포함한 핵심 기능 코드를 작성하십시오. → 산출물 sessions/2026-12-29T00-18/developer.md
 - [2026-12-29] 랜딩 페이지 초기화 오류(폴더 존재 오류)를 해결하고, Business가 확정한 Basic 티어 가격(5만원) 및 3단계 티어 구조를 반영한 Pricing Card 컴포넌트를 프론트엔드 로직으로 즉시 구현하십시오. 전환율(Conversion Rate) 극대화를 목표로 작업해야 합니다. → 산출물 sessions/2026-12-29T00-33/developer.md
 - [2026-12-29] Designer가 제공한 최종 스펙을 기반으로, SI Index Gauge 컴포넌트의 프로토타입 코드를 작성하라. 특히, 데이터의 '예측 가능성 지수(PI)'가 Mint 영역으로 진입할 때의 부드러운 시각적 피드백(Soft Mint)과 경고 영역 진입 시의 충돌감(Terracotta Red)을 구현하고, 구조적 안정성을 최우선으로 검증하라. → 산출물 sessions/2026-12-29T01-18/developer.md
+- [2026-12-29] 최종 확정된 디자인 스펙(V1.0)과 Researcher가 제공한 4050 주부 타겟의 검증 데이터를 기반으로 MVP 개발을 즉시 시작하십시오. 특히 'PI Index'를 통한 재정적 통제감 시각화 기능을 최우선으로 구현하고, 구조적 안정성을 확보하며 코드 작성 및 Git에 푸시하십시오. → 산출물 sessions/2026-12-29T03-03/developer.md
+- [2026-12-29] Designer가 제시한 최종 와이어프레임 및 기능 명세서를 기반으로, 현재 DB 구조의 한계를 진단하고, PI Index Gauge 및 핵심 매칭 로직 구현에 필요한 구조적 안정성을 확보할 수 있는 최적화된 DB 스키마 및 API 설계 초안을 작성하십시오. (P95 < 300ms 목표 반영) → 산출물 sessions/2026-12-29T03-48/developer.md
+- [2026-12-29] Business 에이전트가 정의한 최종 KPI 및 기능 요구사항을 기반으로, Core Matching API 엔드포인트의 상세 기능 명세(Functional Specification) 및 예상 구현 단계별 기술적 난이도(Complexity)를 분석한 로드맵을 작성하십시오. → 산출물 sessions/2026-12-29T04-03/developer.md
