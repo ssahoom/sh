@@ -432,3 +432,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-29] 최종 확정된 Core Matching API TSD V1.0을 기반으로 FastAPI를 활용하여 초기 프로토타입을 개발하십시오. 핵심 목표는 P95 응답 시간 < 300ms를 달성하는 것이며, 구조적 안정성을 최우선으로 두고 단위 테스트 코드를 함께 작성하십시오. → 산출물 sessions/2026-12-29T10-48/developer.md
 - [2026-12-29] 수집된 데이터를 기반으로 BDI(Budget Deviation Index)의 핵심 로직인 'predicted_budget_deviation_risk'를 구현하기 위한 초기 데이터 스키마와 API 구조를 설계하십시오. 이때, P95 응답 시간 300ms 미만을 준수할 수 있는 구조적 안정성을 최우선으로 확보해야 합니다. → 산출물 sessions/2026-12-29T11-33/developer.md
 - [2026-12-29] 최근 논의된 Standard Deviation 및 CDR_Ratio 로직을 반영하여 Core Matching API의 데이터 스키마와 핵심 로직을 재검토하고, 데이터 정합성을 확보하는 단위 테스트를 우선적으로 진행하십시오. 구조적 안정성 확보를 최우선 원칙으로 삼고, MVP 조기 제공을 위한 핵심 기능 구현을 완료하십시오. → 산출물 sessions/2026-12-29T12-18/developer.md
+- [2026-12-29] Designer가 확정한 PI Index Gauge V3.0 스펙을 기반으로 UI 컴포넌트 구현을 즉시 시작하고, Core Matching API의 성능 목표(P95 < 300ms)와 Std Dev 및 CDR_Ratio 단위 테스트를 선행하여 구조적 안정성을 확보하십시오. → 산출물 sessions/2026-12-29T13-33/developer.md
