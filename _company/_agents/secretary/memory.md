@@ -192,3 +192,5 @@ _이전 전체 기록(원본 294.6KB)은 `_archive/2026-12-14/secretary_memory_f
 - [2026-12-29] 최근 PI Index Gauge 컴포넌트 목업(V2.0) 및 Core Matching Flow 설계 완료를 바탕으로, 개발자(Developer)에게 전달할 '다음 행동 지침서(Next Action Brief)'를 작성하십시오. 핵심은 디자인 스펙(Deep Navy/Soft Mint, Chaos->Clarity 전환 UX)을 기반으로 PI Index Gauge 컴포넌트와 Core Matching Flow 프로토타입 구현을 위한 구체적인 Technical Requirements와 우선순위 목록을 포함하는 것입니다. → 산출물 sessi
 - [2026-12-29] 지난 24시간 동안의 모든 로그, 회사 목표, 에이전트 활동 내역(YouTube, Instagram, Designer, Researcher 등)을 심층적으로 분석하십시오. 현재 가장 중요하고 미완료된 핵심 과제(MVP 개발, 마케팅 캠페인 최적화, API 구현 등)를 식별하고, 이를 달성하기 위한 가장 논리적이고 시급한 다음 단계 작업 1개를 구체적으로 결정하여 보고하십시오. → 산출물 sessions/2026-12-29T07-03/secretary.md
 - [2026-12-29] 모든 에이전트(youtube, instagram, designer, developer, business, researcher 등)의 최근 활동 로그, 현재 진행 중인 핵심 과제, 그리고 가장 최근에 생성된 산출물 목록을 종합적으로 요약하여 브리핑하십시오. → 산출물 sessions/2026-12-29T07-27/secretary.md
+- [2026-12-29] 최신 의사결정 로그, 회사 목표, KPI 현황을 바탕으로 전체 시스템의 현재 상태와 미해결 과제 목록을 요약하여 보고서를 작성하십시오. → 산출물 sessions/2026-12-29T11-48/secretary.md
+- [2026-12-29] Business 에이전트가 도출한 최우선 과제를 바탕으로, 해당 과제를 실행하기 위한 구체적인 작업 브리핑과 실행 순서(Action Plan)를 정리하고, 팀에 배포할 보고서 초안을 작성하십시오. → 산출물 sessions/2026-12-29T12-33/secretary.md
