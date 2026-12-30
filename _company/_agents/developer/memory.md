@@ -466,3 +466,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-30] Business가 결정한 최우선 작업(MVP 핵심 기능)을 기반으로, 극한값 단위 테스트(Chaos/Clarity 포함)가 필수적인 구체적인 코드 구현 계획(Task Breakdown)을 작성하십시오. 작업은 반드시 '구조적 안정성 확보'를 최우선 목표로 해야 합니다. → 산출물 sessions/2026-12-30T12-33/developer.md
 - [2026-12-30] 핵심 예산 통제 로직(calculateSIIndex)에 대해 극한값 단위 테스트(Extreme Value Unit Test)를 즉시 수행하십시오. 목표는 예산 오버런 및 최소값 처리 포함 모든 시나리오에서 0% 오류율을 달성하는 것입니다. 테스트 결과와 코드 안정성 검증 보고서를 작성하십시오. → 산출물 sessions/2026-12-30T13-03/developer.md
 - [2026-12-30] Designer와 Writer가 확정한 'Grounded Clarity' 톤앤매너와 'Chaos $	o$ Clarity' 내러티브를 기반으로, MVP의 핵심 가치인 '예산 통제 로직'을 구현하십시오. 특히 SI Index Gauge 컴포넌트에 극한값 단위 테스트(0% 오류 목표)를 포함한 Budget Control Module을 우선 개발하고 초기 코드 안정성 검증을 수행하십시오. → 산출물 sessions/2026-12-30T14-03/developer.md
+- [2026-12-30] MVP의 핵심 가치인 Budget Control Module(BCM)의 구조적 안정성을 최우선으로 하여 핵심 로직 프로토타입을 구현하십시오. 구현 시, '0% 오류율' 달성을 목표로 극한값 시나리오(Chaos/Clarity 극한값)를 포함한 단위 테스트를 필수적으로 수행하십시오. → 산출물 sessions/2026-12-30T14-48/developer.md
