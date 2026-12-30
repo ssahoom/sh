@@ -1,56 +1,58 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import SIIndexGauge from '../components/SIIndexGauge';
+import { getGaugeState } from '../components/SIIndexGauge/SIIndexGauge'; // 가상의 모듈 구조 가정
 
-// Mock Data Setup
-const mockData = (ratio: number) => ({
-  budgetEstimate: 1000,
-  actualCost: Math.round(ratio * 1000),
-  lastUpdated: new Date(),
+// 테스트 함수 (실제 환경에서는 Jest/Vitest 등을 사용해야 하지만, 구조 검증 목적으로 작성)
+const runTest = (description, testFn) => {
+    try {
+        testFn();
+        console.log(`✅ PASS: ${description}`);
+    } catch (e) {
+        console.error(`❌ FAIL: ${description} - ${e.message}`);
+        throw e; // 테스트 실패 시 강제 종료
+    }
+};
+
+console.log("--- 🛠️ SIIndexGauge 핵심 로직 단위 테스트 시작 ---");
+
+// 테스트 케이스 1: 최대 통제 (완벽한 Clarity)
+runTest("Test 1: 100% 통제 상태 (Max Clarity)", () => {
+    const state = getGaugeState(100);
+    if (state.status !== 'Control' || state.color !== '#79A668' || state.message !== '완벽한 통제 가능성 확보') {
+        throw new Error(`Expected Control/Mint, Got ${state.status}/${state.color}`);
+    }
 });
 
-// Mocking the component implementation to simplify testing the logic
-// NOTE: In a real setup, we would mock the API call, but here we test the internal logic based on props.
-
-describe('SIIndexGauge Component Logic Verification', () => {
-  
-  // Test Case 1: Perfect Clarity (Ratio <= 1.01)
-  test('✅ 1.01% 이하의 통제 상태(Clarity)일 때 올바르게 시각화되는가', () => {
-    const data = mockData(1.00); // 1000 vs 1000
-    render(<SIIndexGauge data={data} />);
-
-    // Check for the status text and color (Sage Green)
-    expect(screen.getByText(/통제 상태 \(✅\)/i)).toBeInTheDocument();
-    // Note: Testing CSS color requires more advanced setup, but we check the text logic.
-    expect(screen.getByText(/1\.00x/i)).toBeInTheDocument();
-  });
-
-  // Test Case 2: Borderline Clarity (Ratio slightly above 1.01, should lean towards Chaos/Warning)
-  test('⚠️ 1.01% 초과 상태일 때 올바르게 Chaos로 인식하는가', () => {
-    const data = mockData(1.05); // 1050 vs 1000
-    render(<SIIndexGauge data={data} />);
-
-    // Check for the Chaos status text
-    expect(screen.getByText(/불안 상태 \(⚠️\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/1\.05x/i)).toBeInTheDocument();
-  });
-
-  // Test Case 3: Severe Chaos (Ratio > 1.2)
-  test('🚨 1.2 초과 상태일 때 확실하게 Chaos로 인식하는가', () => {
-    const data = mockData(1.5); // 1500 vs 1000
-    render(<SIIndexGauge data={data} />);
-
-    // Check for the Chaos status text
-    expect(screen.getByText(/불안 상태 \(⚠️\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/1\.50x/i)).toBeInTheDocument();
-  });
-
-  // Test Case 4: Zero Budget (Edge Case Handling)
-  test('🛑 예산이 0일 때 Chaos로 안전하게 전환되는가', () => {
-    const zeroBudget = { budgetEstimate: 0, actualCost: 100, lastUpdated: new Date() };
-    render(<SIIndexGauge data={zeroBudget} />);
-
-    // Check for Chaos state due to zero budget
-    expect(screen.getByText(/불안 상태 \(⚠️\)/i)).toBeInTheDocument();
-  });
+// 테스트 케이스 2: 위험 경고 (Max Chaos)
+runTest("Test 2: 0% 통제 상태 (Max Chaos/Danger)", () => {
+    const state = getGaugeState(0);
+    if (state.status !== 'Danger' || state.color !== '#E53935' || state.message !== '재정적 위험 경고! 즉시 확인 필요.') {
+        throw new Error(`Expected Danger/Red, Got ${state.status}/${state.color}`);
+    }
 });
+
+// 테스트 케이스 3: 주의/경고 상태 (Near Limit)
+runTest("Test 3: 10% 통제 상태 (Caution/Amber)", () => {
+    const state = getGaugeState(10);
+    if (state.status !== 'Caution' || state.color !== '#FFB300') {
+        throw new Error(`Expected Caution/Amber, Got ${state.status}/${state.color}`);
+    }
+});
+
+// 테스트 케이스 4: 경계값 테스트 (Critical 0.01% Zone)
+// 이 지점이 핵심 USP의 물리적 경계입니다.
+runTest("Test 4: 0.01% 통제 상태 (Critical Boundary Check)", () => {
+    const state = getGaugeState(0.01);
+    // 0.01%는 최소 통제 영역에 속하며, 주의(Caution) 상태로 분류되지만, 명확히 '0.01% 근접' 메시지를 가져야 함.
+    if (state.status !== 'Caution' || state.color !== '#FFB300' || state.message !== '0.01% 통제 영역에 근접') {
+        throw new Error(`Expected Caution/0.01% message, Got ${state.status}/${state.message}`);
+    }
+});
+
+// 테스트 케이스 5: 0.00% 미만 (Danger Zone, 0.01% 미만)
+runTest("Test 5: 0.00% 통제 상태 (Danger Zone Check)", () => {
+    const state = getGaugeState(0.00);
+    if (state.status !== 'Danger' || state.color !== '#E53935') {
+        throw new Error(`Expected Danger/Red for 0.00%, Got ${state.status}/${state.color}`);
+    }
+});
+
+console.log("--- 🛠️ SIIndexGauge 핵심 로직 단위 테스트 완료 ---");
