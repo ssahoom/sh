@@ -1,103 +1,61 @@
 import React from 'react';
 
-// Design Specs Reference:
-// Soft Mint (Clarity/Success): #90EE90
-// Deep Navy (Chaos/Low): #000080
-// Terracotta Red (Warning/Critical): #B84D33 (Custom based on request)
-// Accent Yellow (Threshold): #FFD700
-
+// Design Spec: Soft Sage (#A9B69B), Deep Terracotta (#C8786B), Warm Beige (#F5EFE0)
 interface SIIndexGaugeProps {
-  /** 예측 가능성 지수 (PI) 값 (0 ~ 100) */
-  piValue: number;
-  /** 게이지의 제목 */
-  title: string;
+  controlPercentage: number; // 0.01% 통제율 시뮬레이션
 }
 
 /**
- * SI Index Gauge 컴포넌트
- * 복잡한 재정 데이터를 단순화된 PI 지수로 시각화하며, 상태 변화에 따라 동적인 컬러 피드백을 제공합니다.
- * 구조적 안정성 및 타입 안전성을 최우선으로 설계되었습니다.
+ * SI Index Gauge: 예산 통제율을 시각적으로 표현하는 핵심 컴포넌트.
+ * '0.01% 통제'의 정량적 확신을 Grounded Clarity 톤앤매너로 구현합니다.
  */
-const SIIndexGauge: React.FC<SIIndexGaugeProps> = ({ piValue, title }) => {
-  // 1. PI 값에 따른 상태 및 색상 결정 로직 (Structural Stability Focus)
-  const getGaugeState = (value: number) => {
-    if (value >= 90) {
-      // Clarity Zone: Soft Mint (High Confidence)
-      return { color: '#90EE90', label: '최고의 안정성 (Clarity)' };
-    } else if (value >= 60) {
-      // Warning Zone: Terracotta Red (Caution/Impending Chaos)
-      return { color: '#B84D33', label: '주의 필요 (Warning)' };
-    } else {
-      // Chaos Zone: Deep Navy (Lack of Control)
-      return { color: '#000080', label: '통제력 부족 (Chaos)' };
-    }
-  };
-
-  const { color, label } = getGaugeState(Math.max(0, Math.min(100, piValue)));
-
-  // 2. Gauge Ring 스타일 계산
-  const gaugeStyle: React.CSSProperties = {
-    // CSS 변수를 사용하여 게이지의 진행률을 동적으로 제어
-    '--progress': `${Math.max(0, Math.min(100, piValue))}%`,
-    // 핵심 색상 설정
-    '--gauge-color': color,
-    // 기본 색상 (배경 대비)
-    '--base-color': '#e0e0e0', 
-  };
+const SIIndexGauge: React.FC<SIIndexGaugeProps> = ({ controlPercentage }) => {
+  // Gauge 시각화 로직 (간단화된 원형/바 형태 시뮬레이션)
+  const gaugeColor = controlPercentage < 1 ? '#C8786B' : '#A9B69B'; // 0.01%는 Terracotta 강조
+  const gaugeBg = '#EFEFE0'; // Warm Beige 기반 배경
 
   return (
-    <div style={{ fontFamily: 'Pretendard, sans-serif', padding: '20px', border: '1px solid #ccc', borderRadius: '8px', maxWidth: '400px' }}>
-      <h2 style={{ fontSize: '1.5rem', color: '#000' }}>{title}</h2>
-      
-      {/* Gauge Container */}
-      <div style={{ 
-        position: 'relative', 
-        width: '250px', 
-        height: '150px', 
-        margin: '30px auto', 
-        overflow: 'hidden' 
+    <div style={{
+      fontFamily: 'Pretendard, sans-serif',
+      backgroundColor: gaugeBg,
+      padding: '20px',
+      borderRadius: '10px',
+      textAlign: 'center',
+      boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+      border: '1px solid #A9B69B',
+      margin: '20px 0',
+    }}>
+      <h3 style={{ color: '#A9B69B', fontSize: '1.5rem', marginBottom: '10px' }}>
+        예측 가능한 평온함 (Predictable Serenity)
+      </h3>
+      <div style={{
+        width: '200px',
+        height: '100px',
+        borderRadius: '50px',
+        border: '5px solid #A9B69B',
+        position: 'relative',
+        margin: '0 auto 15px',
+        overflow: 'hidden',
       }}>
-        {/* Gauge Arc (The Ring) */}
-        <div 
+        {/* Gauge Visualization - simulating the 0.01% control */}
+        <div
           style={{
             position: 'absolute',
+            bottom: 0,
+            left: 0,
             width: '100%',
-            height: '100%',
-            borderRadius: '125px 125px 0 0 / 100% 100% 0 0', // Semi-circle shape
-            background: `conic-gradient(var(--gauge-color) var(--progress), var(--base-color) 0%)`,
-            transition: 'background 0.6s ease-out', // Smooth visual feedback
-            transform: 'rotate(0deg)' // Start at 0
+            height: `${controlPercentage * 5}px`, // 0.01%는 매우 작은 높이로 표현
+            background: `linear-gradient(to top, ${gaugeColor}, #F5EFE0)`,
+            transition: 'height 1s ease-out',
           }}
-        ></div>
-
-        {/* Center Value Display */}
-        <div style={{ 
-          position: 'absolute', 
-          top: '50%', 
-          left: '50%', 
-          transform: 'translate(-50%, -50%)',
-          textAlign: 'center'
-        }}>
-          <span style={{ 
-            fontSize: '3rem', 
-            fontWeight: 'bold', 
-            color: color // Dynamic color based on state
-          }}>
-            {piValue}%
-          </span>
-          <p style={{ fontSize: '0.9rem', color: '#555', marginTop: '5px' }}>
-            {label}
-          </p>
-        </div>
+        />
       </div>
-
-      {/* Footer Explanation */}
-      <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.85rem', color: '#666' }}>
-        <p>
-          *PI 지수는 고객의 '예측 가능성 지수'를 나타냅니다. 
-          {piValue < 60 ? 'Chaos' : piValue < 90 ? 'Warning' : 'Clarity'} 상태를 반영합니다.
-        </p>
-      </div>
+      <p style={{ color: '#C8786B', fontWeight: 'bold', fontSize: '2rem' }}>
+        {controlPercentage.toFixed(2)}% 통제
+      </p>
+      <p style={{ fontSize: '0.9rem', color: '#A9B69B' }}>
+        예산 초과 위험을 0.01% 수준으로 관리합니다.
+      </p>
     </div>
   );
 };
