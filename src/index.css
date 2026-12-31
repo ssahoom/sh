@@ -1,0 +1,74 @@
+/* SH Design System - Chaos Red & Warm Beige */
+
+body {
+  font-family: sans-serif;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s ease-in-out; /* 상태 변화 시 부드러운 전환 */
+  margin-bottom: 30px;
+}
+
+.gauge-label {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.gauge-wrapper {
+  width: 300px;
+  height: 30px;
+  background-color: #ddd;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gauge-bar {
+  height: 100%;
+  transition: width 0.8s ease-out, background-color 0.5s ease; /* 너비와 색상 애니메이션 */
+  border-radius: 15px 0 0 15px;
+}
+
+.gauge-value-display {
+  font-size: 2em;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* 상태별 클래스 정의 (핵심 애니메이션/색상 제어) */
+.gauge-stable {
+  /* Warm Beige 상태의 안정적인 느낌 */
+  box-shadow: 0 0 15px rgba(232, 216, 194, 0.5); 
+}
+
+.gauge-unstable {
+  /* Chaos Red 상태의 미세한 흔들림 (불안 유발 시뮬레이션) */
+  animation: shake 0.5s infinite alternate; 
+  border: 2px solid #C2384A;
+}
+
+.gauge-crisis {
+  /* 극한 위기 상태의 강렬한 시각적 강조 */
+  animation: pulse 1.5s infinite;
+  border: 2px solid #990000;
+}
+
+/* Keyframe Animations */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(1px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
