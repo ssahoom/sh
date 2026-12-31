@@ -142,3 +142,4 @@ _Instagram 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-31] Designer와 Writer가 확정한 3가지 컨셉(A, B, C)을 활용하여 '간단 인테리어' 서비스 홍보 A/B 테스트 캠페인을 즉시 배포하십시오. 캠페인은 '저장률(Save Rate)' 극대화 및 'CTA 클릭률(CTR)' 확보를 목표로 하며, 최적 게시 시간(화/목 저녁 8:30 KST)을 엄격히 준수해야 합니다. → 산출물 sessions/2026-12-31T01-03/instagram.md
 - [2026-12-31] 현재 진행 중인 릴스 A/B 테스트 캠페인(Variant A, B, C)의 '저장률(Save Rate)' 및 'CTA 클릭률(CTR)'을 실시간으로 모니터링하고, 어떤 Variant가 가장 높은 성과를 보이며 'Grounded Clarity' 목표를 달성하고 있는지 구체적인 데이터 테이블 형태로 보고하십시오. [근거: CEO 개인 메모리] → 산출물 sessions/2026-12-31T01-18/instagram.md
 - [2026-12-31] 현재 진행 중인 인스타그램 A/B 테스트 캠페인(Variant A, B, C)의 '저장률(Save Rate)' 및 'CTA 클릭률(CTR)'을 실시간으로 모니터링하고, 데이터 테이블 형태로 구체적인 성과 지표를 추출하여 business 에이전트에게 전달하십시오. → 산출물 sessions/2026-12-31T01-48/instagram.md
+- [2026-12-31] 진행 중인 인스타그램 A/B 테스트 캠페인(Variant A, B, C)의 최종 '저장률(Save Rate)' 및 'CTA 클릭률(CTR)' 데이터를 추출하여 통계적으로 유의미한 결과를 도출하십시오. → 산출물 sessions/2026-12-31T02-33/instagram.md
