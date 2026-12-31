@@ -360,3 +360,4 @@ _Designer 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-31] Writer가 작성할 릴스 콘텐츠의 핵심 메시지(통제감, 정량적 데이터)를 시각적으로 표현할 수 있는 썸네일 및 비주얼 컨셉 3안을 브리프 작성하십시오. 'Warm Beige/Chaos Red' 팔레트와 '데이터 진단' 요소를 극대화해야 합니다. → 산출물 sessions/2026-12-31T02-48/designer.md
 - [2026-12-31] 최종 확정된 'SI Index Gauge' 디자인 브리프를 기반으로, 개발자가 코딩할 수 있도록 모든 시각적 스펙(색상 코드, 애니메이션 지침, 상호작용 방식)을 완벽하게 정리하여 개발팀에 전달하십시오. → 산출물 sessions/2026-12-31T03-03/designer.md
 - [2026-12-31] 최종 기술 사양서(Technical Specification)를 기반으로 'SI Index Gauge' 컴포넌트의 고정밀 프로토타입(High-Fidelity Prototype)을 시각화하십시오. Chaos Red/Warm Beige 팔레트와 정량적 통제감을 극대화하는 UX/UI를 구현해야 합니다. → 산출물 sessions/2026-12-31T03-18/designer.md
+- [2026-12-31] 최종 확정된 'Concept C: 공감 유도형 릴스' (주부 타겟, 불안 해소, 99% 통제감 메시지)를 기반으로, 시각적 목업(Mockup) 생성을 위한 상세 디자인 브리프를 작성하십시오. 브리프에는 릴스 포맷의 구성(슬로우 모션 → 정지/강조), '불안(Chaos Red)'에서 '통제(Warm Beige)'로 전환되는 시각적 지침, '99% GUARANTEE' 텍스트의 강조 방식, 그리고 전체적인 톤앤매너(Grounded Clarity)가 포함되어야 합니다. → 산출물 sessions/2026-12-31T04-33/designe
