@@ -479,3 +479,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-30] Designer가 정의할 '90% 미만 준수율' 등의 특정 임계값(Threshold)에 대해 BCM 로직이 오류 없이 해당 상태를 정확하게 계산하고, 이 정보를 Designer가 요구하는 형식으로 외부에 보고할 수 있도록 코어 로직을 수정 및 검증하십시오. → 산출물 sessions/2026-12-30T23-18/developer.md
 - [2026-12-30] Designer가 정의한 'Chaos Red' 경고 스펙과 '3단계 통제 모델(Clarity, Warning, Crisis)'을 반영하여, `budget_control_module.py`의 핵심 BCM 로직을 수정 및 구현하십시오. 특히 90% 및 80% 임계값(Threshold)을 정확히 계산하고, 이 상태 변화를 외부 보고 형식에 맞게 출력할 수 있는 기능까지 완벽히 구현해야 합니다. → 산출물 sessions/2026-12-30T23-33/developer.md
 - [2026-12-30] 지난 로그에 언급된 Cost Simulator MVP의 기능적 코어 로직 구현을 완료하십시오. 특히, [Cost Constraint Logic]을 기반으로 예산 0원 환경을 포함한 모든 극한값 시나리오(Chaos/Clarity)에 대해 0% 오류율을 확보하는 테스트 검증 루프를 완성하고, 최종 코드를 Git에 커밋하십시오. → 산출물 sessions/2026-12-30T23-48/developer.md
+- [2026-12-31] Designer가 정의한 '예산 준수율 90% 미만' 및 '80% 미만' 임계값에 대해 BCM 로직이 오류 없이 정확하게 반응하는지 극한값 시나리오(Chaos/Clarity)를 포함하여 최종 단위 테스트를 수행하고, 해당 로직의 구조적 안정성 보고서를 작성하십시오. → 산출물 sessions/2026-12-31T00-03/developer.md
