@@ -359,3 +359,4 @@ _Designer 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2026-12-31] Variant C 캠페인에 적용할 'SI Index Gauge' 시각적 요소 디자인 브리프를 작성하십시오. '예산 준수율'을 정량적으로 표현하는 컴포넌트 디자인(Chaos Red/Warm Beige 팔레트 사용)을 제시하고, 이 요소가 '통제감 극대화'라는 브랜드 톤을 시각적으로 표현하도록 구체적인 레이아웃과 애니메이션 지침을 포함하십시오. → 산출물 sessions/2026-12-31T02-03/designer.md
 - [2026-12-31] Writer가 작성할 릴스 콘텐츠의 핵심 메시지(통제감, 정량적 데이터)를 시각적으로 표현할 수 있는 썸네일 및 비주얼 컨셉 3안을 브리프 작성하십시오. 'Warm Beige/Chaos Red' 팔레트와 '데이터 진단' 요소를 극대화해야 합니다. → 산출물 sessions/2026-12-31T02-48/designer.md
 - [2026-12-31] 최종 확정된 'SI Index Gauge' 디자인 브리프를 기반으로, 개발자가 코딩할 수 있도록 모든 시각적 스펙(색상 코드, 애니메이션 지침, 상호작용 방식)을 완벽하게 정리하여 개발팀에 전달하십시오. → 산출물 sessions/2026-12-31T03-03/designer.md
+- [2026-12-31] 최종 기술 사양서(Technical Specification)를 기반으로 'SI Index Gauge' 컴포넌트의 고정밀 프로토타입(High-Fidelity Prototype)을 시각화하십시오. Chaos Red/Warm Beige 팔레트와 정량적 통제감을 극대화하는 UX/UI를 구현해야 합니다. → 산출물 sessions/2026-12-31T03-18/designer.md
