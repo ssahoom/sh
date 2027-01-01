@@ -645,6 +645,81 @@
       "preAlarmsSent": [],
       "evidence": "완료: sessions/2027-01-01T22-07/_report.md\n- Designer: Variant B 캠페인의 성공 요소('99% 예측 가능성' 및 '0.01% 초과 감지')를 완벽하게 반영하여, SI Index Gauge 컴포\n\nCEO 종합 요점: 🎨 Designer: 작업 시작합니다.\n\nCEO의 지시에 따라 Variant B 캠페인의 핵심 성공 요소인 '99% 예측 가능성'과 '0.01% 초과 감지'를 완벽하게 반영한 SI Index Gauge 컴포넌트의 최종 디자인 브리프 및 와이어프레임을 확정하고, 개발팀(코다리)의 최종 승인을 위한 핸드오프 문서를 작성합니다.\n\n이는 기존의 디자인 논의를 마",
       "completedAt": "2027-01-01T22:11:01.205Z"
+    },
+    {
+      "id": "20270101225619-nmra",
+      "title": "**[Visual Accuracy]** SI Index Gauge가 Clarity Beige (#F5F0E8) 톤앤매너를 완벽하게 준수하는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:56:19.462Z",
+      "status": "pending",
+      "sessionDir": "2027-01-01T22-52",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20270101225619-u3rl",
+      "title": "**[Precision Implementation]** '0.01% 초과 감지'가 단순 텍스트가 아닌, 시각적/애니메이션적 요소로 정밀하게 구현되었는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:56:19.465Z",
+      "status": "pending",
+      "sessionDir": "2027-01-01T22-52",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20270101225619-j3nw",
+      "title": "**[UX Flow]** Chaos $\\to$ Clarity 전환 시, 사용자가 명확하게 정량적 통제감을 느끼는 인터랙션이 제공되는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:56:19.468Z",
+      "status": "pending",
+      "sessionDir": "2027-01-01T22-52",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20270101225619-3hr7",
+      "title": "**[Responsiveness]** 모든 레이아웃과 컴포넌트가 모바일 및 데스크톱 환경에서 완벽하게 반응형으로 동작하는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:56:19.471Z",
+      "status": "pending",
+      "sessionDir": "2027-01-01T22-52",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
+    },
+    {
+      "id": "20270101225619-vmy8",
+      "title": "**[Final Check]** 모든 시각적 요소(폰트, 아이콘)가 `SH_Visual_Design_System_Guide.md` 규정을 따르는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:56:19.474Z",
+      "status": "pending",
+      "sessionDir": "2027-01-01T22-52",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": []
     }
   ]
 }
