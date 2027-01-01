@@ -505,3 +505,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2027-01-01] FastAPI 백엔드에서 구현된 `calculate_si_index` 함수를 최종적으로 완성하고, P95 응답 시간이 300ms 이하로 유지되는지 성능 검증 루프를 통해 철저히 테스트하십시오. (최소 기능 단위의 버그 및 로직 오류 검증 포함) → 산출물 sessions/2027-01-01T17-52/developer.md
 - [2027-01-01] Designer가 최종 승인한 Clarity Beige 기반의 UI/UX와 Writer가 완성한 3가지 카피 버전을 활용하여, MVP 핵심 기능(예산 시뮬레이터/랜딩 페이지)의 프론트엔드 코딩을 즉시 착수하고, Git에 커밋한다. → 산출물 sessions/2027-01-01T20-52/developer.md
 - [2027-01-01] Designer가 승인한 'SI Index Gauge 컴포넌트 최종 개발 승인 브리프'를 참조하여, 예산 시뮬레이터의 핵심 API 스펙(Input/Output Schema, 데이터 타입, 99%/0.01% 값 처리 로직 포함)을 작성하고, 최소 기능 구현을 위한 초기 백엔드 코드 구조(FastAPI)를 설계하십시오. → 산출물 sessions/2027-01-01T21-22/developer.md
+- [2027-01-01] Secretary가 보고한 최우선 작업(MVP 핵심 기능 개발)을 기반으로, FastAPI 백엔드에서 구현된 `calculate_si_index` 함수의 성능 검증 루프(P95 응답 시간 300ms 이하)를 철저히 재검토하고, Designer가 승인한 최종 UI/UX 스펙과의 API 통합 준비 상태를 최종적으로 검증하십시오. → 산출물 sessions/2027-01-01T22-37/developer.md

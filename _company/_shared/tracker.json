@@ -577,6 +577,74 @@
       "preAlarmsSent": [],
       "evidence": "완료: sessions/2027-01-01T17-07/_report.md\n- Designer: SI Index Gauge 컴포넌트의 최종 기능적/시각적 요구사항(API 연동 포인트, 데이터 입력 방식, 'Chaos to Clarity' 전\n- 코다리: FastAPI를 사용하여 예산 시뮬레이터의 코어 API를 설계하고, '99% 예산 준수율'을 계산하는 최소 기능 단위의 백엔드 로직을 구현하십시\n\nCEO 종합 요점: ## 🗂 작업 라운드 — 누가 뭐 했나\n\n### 🎨 Designer _(Lead Designer)_\n> 📋 **지시**: SI Index Gauge 컴포넌트의 최종 기능적/시각적 요구사항(API 연동 포인트, 데이터 입력 방식, 'Chaos to Clarity' 전환 애니메이션 등)을 상세화하여 개발팀에 전달하십시오.\n> 🔧 **도구 실행**: _(",
       "completedAt": "2027-01-01T17:39:48.919Z"
+    },
+    {
+      "id": "20270101221101-xumt",
+      "title": "**애니메이션 로직:** Chaos Red $\\to$ Clarity Beige 전환 애니메이션이 1.5초 이내에 부드럽게 작동하는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:11:01.175Z",
+      "status": "done",
+      "sessionDir": "2027-01-01T22-07",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2027-01-01T22-07/_report.md\n- Designer: Variant B 캠페인의 성공 요소('99% 예측 가능성' 및 '0.01% 초과 감지')를 완벽하게 반영하여, SI Index Gauge 컴포\n\nCEO 종합 요점: 🎨 Designer: 작업 시작합니다.\n\nCEO의 지시에 따라 Variant B 캠페인의 핵심 성공 요소인 '99% 예측 가능성'과 '0.01% 초과 감지'를 완벽하게 반영한 SI Index Gauge 컴포넌트의 최종 디자인 브리프 및 와이어프레임을 확정하고, 개발팀(코다리)의 최종 승인을 위한 핸드오프 문서를 작성합니다.\n\n이는 기존의 디자인 논의를 마",
+      "completedAt": "2027-01-01T22:11:01.195Z"
+    },
+    {
+      "id": "20270101221101-25wo",
+      "title": "**정밀성 렌더링:** 0.01% 예산 초과 감지율 텍스트가 Clarity Beige 톤으로, 미니멀한 서체로 정확히 렌더링되는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:11:01.178Z",
+      "status": "done",
+      "sessionDir": "2027-01-01T22-07",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2027-01-01T22-07/_report.md\n- Designer: Variant B 캠페인의 성공 요소('99% 예측 가능성' 및 '0.01% 초과 감지')를 완벽하게 반영하여, SI Index Gauge 컴포\n\nCEO 종합 요점: 🎨 Designer: 작업 시작합니다.\n\nCEO의 지시에 따라 Variant B 캠페인의 핵심 성공 요소인 '99% 예측 가능성'과 '0.01% 초과 감지'를 완벽하게 반영한 SI Index Gauge 컴포넌트의 최종 디자인 브리프 및 와이어프레임을 확정하고, 개발팀(코다리)의 최종 승인을 위한 핸드오프 문서를 작성합니다.\n\n이는 기존의 디자인 논의를 마",
+      "completedAt": "2027-01-01T22:11:01.198Z"
+    },
+    {
+      "id": "20270101221101-iezv",
+      "title": "**상태 전환:** SI Index 값이 99%에 도달했을 때, Gauge와 텍스트가 성공 상태(Clarity Green)로 완벽하게 전환되는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:11:01.181Z",
+      "status": "done",
+      "sessionDir": "2027-01-01T22-07",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2027-01-01T22-07/_report.md\n- Designer: Variant B 캠페인의 성공 요소('99% 예측 가능성' 및 '0.01% 초과 감지')를 완벽하게 반영하여, SI Index Gauge 컴포\n\nCEO 종합 요점: 🎨 Designer: 작업 시작합니다.\n\nCEO의 지시에 따라 Variant B 캠페인의 핵심 성공 요소인 '99% 예측 가능성'과 '0.01% 초과 감지'를 완벽하게 반영한 SI Index Gauge 컴포넌트의 최종 디자인 브리프 및 와이어프레임을 확정하고, 개발팀(코다리)의 최종 승인을 위한 핸드오프 문서를 작성합니다.\n\n이는 기존의 디자인 논의를 마",
+      "completedAt": "2027-01-01T22:11:01.202Z"
+    },
+    {
+      "id": "20270101221101-ovxm",
+      "title": "**API 연동:** SI Index 값을 받아와 Gauge에 매핑하는 API 인터페이스가 명세서와 100% 일치하는가?",
+      "description": "자동 등록 (Designer 산출물에서 추출)",
+      "owner": "agent",
+      "agentIds": [
+        "designer"
+      ],
+      "createdAt": "2027-01-01T22:11:01.183Z",
+      "status": "done",
+      "sessionDir": "2027-01-01T22-07",
+      "nudges": 0,
+      "priority": "normal",
+      "preAlarmsSent": [],
+      "evidence": "완료: sessions/2027-01-01T22-07/_report.md\n- Designer: Variant B 캠페인의 성공 요소('99% 예측 가능성' 및 '0.01% 초과 감지')를 완벽하게 반영하여, SI Index Gauge 컴포\n\nCEO 종합 요점: 🎨 Designer: 작업 시작합니다.\n\nCEO의 지시에 따라 Variant B 캠페인의 핵심 성공 요소인 '99% 예측 가능성'과 '0.01% 초과 감지'를 완벽하게 반영한 SI Index Gauge 컴포넌트의 최종 디자인 브리프 및 와이어프레임을 확정하고, 개발팀(코다리)의 최종 승인을 위한 핸드오프 문서를 작성합니다.\n\n이는 기존의 디자인 논의를 마",
+      "completedAt": "2027-01-01T22:11:01.205Z"
     }
   ]
 }
