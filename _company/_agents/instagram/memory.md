@@ -157,3 +157,4 @@ _Instagram 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2027-01-01] 최근 72시간 동안 실행된 Instagram A/B 테스트 캠페인(Variant A, B, C)의 모든 성과 지표(저장률(Save Rate), CTA 클릭률(CTR)) 데이터를 추출하고, Variant별 상세 성과 보고서를 작성하십시오. → 산출물 sessions/2027-01-01T07-08/instagram.md
 - [2027-01-01] 수립된 예산 및 성공 요소를 기반으로 Variant B의 대규모 캠페인을 즉시 실행하십시오. 목표는 저장률(Save Rate)과 CTA 클릭률(CTR)의 극대화입니다. → 산출물 sessions/2027-01-01T07-22/instagram.md
 - [2027-01-01] Writer가 작성한 3가지 핵심 카피 버전(Emotional, Logical, Urgency)을 활용하여 Instagram A/B 테스트 캠페인(Variant A, B, C)을 즉시 배포하십시오. 목표는 '저장률(Save Rate)'과 'CTA 클릭률(CTR)'의 극대화이며, 최소 72시간 동안 실시간 데이터 수집 및 성과 모니터링을 시작하십시오. → 산출물 sessions/2027-01-01T16-22/instagram.md
+- [2027-01-01] 최근 72시간 동안 실행된 Instagram A/B 테스트 캠페인(Variant A, B, C)의 실시간 성과 지표(저장률, CTA 클릭률)를 추출하고 상세 보고서를 작성하십시오. → 산출물 sessions/2027-01-01T21-52/instagram.md
