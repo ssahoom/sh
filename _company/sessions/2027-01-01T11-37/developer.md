@@ -1,0 +1,280 @@
+# 💻 코다리 — Designer가 제공한 최종 UI 스펙과 Writer가 작성한 카피를 기반으로, MVP 프로토타입의 핵심 기능을 구현하는 프론트엔드 및 백엔드 구조를 설계하고, 매칭 엔진 API와 연동되는 최소 기능 제품(Minimum Viable Product)의 초기 버전을 개발하십시오. (SI Index Gauge 기능 우선 구현)
+
+💻 코다리: 작업 시작합니다.
+
+CEO 지시를 검토했습니다. 최종 디자인 스펙과 카피는 완성되었고, 이제 그걸 코드로 옮겨야 할 단계입니다. 시니어 엔지니어 관점에서 볼 때, MVP의 핵심 가치는 **'정량적 통제감'**입니다. 이 가치를 담는 SI Index Gauge의 기능적 안정성이 최우선 검증 대상입니다.
+
+따라서, 가장 가치 있는 단일 작업은 **"Core Matching API의 데이터 구조를 확정하고, 이를 기반으로 SI Index Gauge의 최소 기능 프론트엔드 컴포넌트와 Mock API 연동을 구현하는 것"**입니다.
+
+제가 풀스택 엔지니어로서 프론트엔드와 백엔드 인터페이스를 모두 담당하겠습니다. API 정의가 불분명하면 프론트엔드도 깨지기 때문에, 가장 먼저 데이터 계약(Data Contract)을 확립하는 것이 중요합니다.
+
+우선 프로젝트 환경을 탐색하고, 데이터 구조를 정의할 파일이 있는지 확인하겠습니다.
+
+<list_files path="."/>
+
+📊 평가: 진행중 — MVP 핵심 기능 구현을 위한 환경 및 데이터 계약 탐색 단계입니다.
+📝 다음 단계: 프로젝트 파일 구조를 확인하고, SI Index 데이터 모델을 정의할 TypeScript 인터페이스를 생성할 예정입니다.
+
+---
+## 📁 파일 액션 결과
+
+📂 목록: d:\AI 1인 기업 test/
+```
+📁 40_템플릿/
+📄 acad.err
+📁 ai 자동화 캐드/
+📄 antigravity.config.json
+📁 app/
+📄 app.py
+📄 ask_local.py
+📁 assets/
+📁 backend/
+📄 batch_generator.py
+📄 bcm.py
+📄 BudgetControlService.ts
+📄 budget_controller.py
+📄 build_vsix.py
+📄 campaign_deployment_guide_v1.0.md
+📄 campaign_final_design_system_kit_v1.0.md
+📄 campaign_monitoring_system.md
+📄 check_models.py
+📁 codary/
+📄 Color_Token_Guide_MVP.md
+📄 company_state.json
+📁 components/
+📄 connect-ai-lab-1.0.10.vsix
+📁 core/
+📁 core_matching_api/
+📁 designs/
+📁 design_briefs/
+📄 Design_Handover_Master_Spec.md
+📄 Design_Signoff_Brief_v1.0.md
+📁 design_specs/
+📄 design_tokens.css
+📁 docs/
+📄 Extensions
+📄 Final_A_B_Test_Copy_Set.md
+📄 Final_A_B_Test_Design_Specification_V3.md
+📄 Final_Concept_B_C_Design_Specs.md
+📄 final_design_brief.md
+📄 Final_Design_Brief_Concepts_B_C.md
+📄 final_design_mockups_SH_A_B_Test.md
+📄 final_hero_section_interaction_guide.md
+📄 Final_Instagram_Design_Brief.md
+📄 final_mvp_landing_page_mockup_handoff.md
+📄 Final_QA_Checklist_SI_Index.md
+📄 final_sh_ab_test_design_brief.md
+📄 final_sh_design_contract.md
+📄 final_SH_Design_System_Handoff_V1.md
+📄 Final_SH_Landing_Page_Design_System_Handoff.md
+📄 Final_SH_Landing_Page_Mockup_Handoff.md
+📄 final_SH_Landing_Page_Mockup_v1.0.figma.json
+📄 Final_SH_MVP_Landing_Page_Design_Handoff.md
+📄 Final_SH_Simulator_Design_Brief.md
+📄 Final_SH_SI_Index_Gauge_Handoff_V2.0.md
+📄 Final_SH_SI_Index_Gauge_Handoff_V3.0.md
+📄 Final_Sign_off_SI_Index_Gauge.md
+📄 Final_SIIndex_Design_Spec_v2_Pricing.md
+📄 Final_SIIndex_Signoff_Brief.md
+📄 Final_SI_Index_Design_Spec_V5.md
+📄 Final_SI_Index_Gauge_Design_Brief.md
+📄 Final_Thumbnail_Design_Brief_SH.md
+📁 frontend/
+📄 GEMINI.md
+📄 git
+📁 hooks/
+📁 imported_source/
+📄 install_direct.bat
+📄 install_extension.bat
+📄 install_extension.py
+📄 local_agent_executor.py
+📁 logging_service/
+📄 Mockup_Final_Design_Specs_Concepts_A_B_C.md
+📄 mockup_interaction_sequence.md
+📁 mockup_prototypes/
+📄 Mockup_QA_Checklist.md
+📁 mvp_budget_controller/
+📄 MVP_Final_Design_Approval_Brief.md
+📁 mvp_landing_page/
+📄 MVP_Matching_Service_Spec.md
+📄 MVP_UX_Flow_Mockup_Design_Specification_V1.0.md
+📄 ollama_client.py
+📁 outputs/
+📁 pages/
+📄 patch_connect_ai.py
+📄 PoC_Report_Data_Source_Review.md
+📄 Production_Ready_Design_Assets_V3.0.md
+📁 prototypes/
+📁 qa/
+📄 QA_Report_SI_Index_Gauge_V5.md
+📄 QA_SIIndexGauge_Final_Design_Brief.md
+📄 README.md
+📁 reports/
+📄 researcher_data_sources.json
+📁 services/
+📁 sessions/
+📄 SH_Design_System_Guide.md
+📄 SH_Final_AB_Test_Homemaker_Design_Brief.md
+📄 SH_Final_Design_System_Handoff_Spec.md
+📄 SH_Interior_Service_Design_Brief.md
+📄 SH_Interior_Service_Final_Design_Spec.md
+📄 SH_Interior_Service_Partnership_Proposal.md
+📄 SH_Interior_Service_Thumbnail_Concepts_V1.md
+📄 SH_Landing_Page_Visual_Design_Brief_V2.0.md
+📄 SH_MVP_Final_Design_System_Handoff_V1.0.md
+📄 SH_Reels_Motion_Design_Asset_Guide.md
+📄 SH_Visual_Guidelines_Draft.md
+📄 SH_Visual_Narrative_Mockup.md
+📄 SH_YouTube_Thumbnail_Final_Concepts_A_B_C.md
+📄 SI_Index_Component_Design_Brief.md
+📄 SI_Index_Edge_Case_QA_Guide.md
+📄 SI_Index_Gauge_Final_Design_Brief.md
+📄 SI_Index_Gauge_Final_Design_Spec.md
+📄 SI_Index_Gauge_SVG_Specs.md
+📄 SI_Index_Visual_Refinement_Brief.md
+📁 specs/
+📁 src/
+📁 tasks/
+📁 test/
+📁 tests/
+📄 test_bcm.py
+📄 test_budget_controller.py
+📄 test_ollama.py
+📁 tools/
+📄 topics.txt
+📁 types/
+📁 visual_drafts/
+📁 _agents/
+📁 _company/
+📁 _sessions/
+```
+
+[시스템: list_files 결과]
+디렉토리: d:\AI 1인 기업 test/
+📁 40_템플릿/
+📄 acad.err
+📁 ai 자동화 캐드/
+📄 antigravity.config.json
+📁 app/
+📄 app.py
+📄 ask_local.py
+📁 assets/
+📁 backend/
+📄 batch_generator.py
+📄 bcm.py
+📄 BudgetControlService.ts
+📄 budget_controller.py
+📄 build_vsix.py
+📄 campaign_deployment_guide_v1.0.md
+📄 campaign_final_design_system_kit_v1.0.md
+📄 campaign_monitoring_system.md
+📄 check_models.py
+📁 codary/
+📄 Color_Token_Guide_MVP.md
+📄 company_state.json
+📁 components/
+📄 connect-ai-lab-1.0.10.vsix
+📁 core/
+📁 core_matching_api/
+📁 designs/
+📁 design_briefs/
+📄 Design_Handover_Master_Spec.md
+📄 Design_Signoff_Brief_v1.0.md
+📁 design_specs/
+📄 design_tokens.css
+📁 docs/
+📄 Extensions
+📄 Final_A_B_Test_Copy_Set.md
+📄 Final_A_B_Test_Design_Specification_V3.md
+📄 Final_Concept_B_C_Design_Specs.md
+📄 final_design_brief.md
+📄 Final_Design_Brief_Concepts_B_C.md
+📄 final_design_mockups_SH_A_B_Test.md
+📄 final_hero_section_interaction_guide.md
+📄 Final_Instagram_Design_Brief.md
+📄 final_mvp_landing_page_mockup_handoff.md
+📄 Final_QA_Checklist_SI_Index.md
+📄 final_sh_ab_test_design_brief.md
+📄 final_sh_design_contract.md
+📄 final_SH_Design_System_Handoff_V1.md
+📄 Final_SH_Landing_Page_Design_System_Handoff.md
+📄 Final_SH_Landing_Page_Mockup_Handoff.md
+📄 final_SH_Landing_Page_Mockup_v1.0.figma.json
+📄 Final_SH_MVP_Landing_Page_Design_Handoff.md
+📄 Final_SH_Simulator_Design_Brief.md
+📄 Final_SH_SI_Index_Gauge_Handoff_V2.0.md
+📄 Final_SH_SI_Index_Gauge_Handoff_V3.0.md
+📄 Final_Sign_off_SI_Index_Gauge.md
+📄 Final_SIIndex_Design_Spec_v2_Pricing.md
+📄 Final_SIIndex_Signoff_Brief.md
+📄 Final_SI_Index_Design_Spec_V5.md
+📄 Final_SI_Index_Gauge_Design_Brief.md
+📄 Final_Thumbnail_Design_Brief_SH.md
+📁 frontend/
+📄 GEMINI.md
+📄 git
+📁 hooks/
+📁 imported_source/
+📄 install_direct.bat
+📄 install_extension.bat
+📄 install_extension.py
+📄 local_agent_executor.py
+📁 logging_service/
+📄 Mockup_Final_Design_Specs_Concepts_A_B_C.md
+📄 mockup_interaction_sequence.md
+📁 mockup_prototypes/
+📄 Mockup_QA_Checklist.md
+📁 mvp_budget_controller/
+📄 MVP_Final_Design_Approval_Brief.md
+📁 mvp_landing_page/
+📄 MVP_Matching_Service_Spec.md
+📄 MVP_UX_Flow_Mockup_Design_Specification_V1.0.md
+📄 ollama_client.py
+📁 outputs/
+📁 pages/
+📄 patch_connect_ai.py
+📄 PoC_Report_Data_Source_Review.md
+📄 Production_Ready_Design_Assets_V3.0.md
+📁 prototypes/
+📁 qa/
+📄 QA_Report_SI_Index_Gauge_V5.md
+📄 QA_SIIndexGauge_Final_Design_Brief.md
+📄 README.md
+📁 reports/
+📄 researcher_data_sources.json
+📁 services/
+📁 sessions/
+📄 SH_Design_System_Guide.md
+📄 SH_Final_AB_Test_Homemaker_Design_Brief.md
+📄 SH_Final_Design_System_Handoff_Spec.md
+📄 SH_Interior_Service_Design_Brief.md
+📄 SH_Interior_Service_Final_Design_Spec.md
+📄 SH_Interior_Service_Partnership_Proposal.md
+📄 SH_Interior_Service_Thumbnail_Concepts_V1.md
+📄 SH_Landing_Page_Visual_Design_Brief_V2.0.md
+📄 SH_MVP_Final_Design_System_Handoff_V1.0.md
+📄 SH_Reels_Motion_Design_Asset_Guide.md
+📄 SH_Visual_Guidelines_Draft.md
+📄 SH_Visual_Narrative_Mockup.md
+📄 SH_YouTube_Thumbnail_Final_Concepts_A_B_C.md
+📄 SI_Index_Component_Design_Brief.md
+📄 SI_Index_Edge_Case_QA_Guide.md
+📄 SI_Index_Gauge_Final_Design_Brief.md
+📄 SI_Index_Gauge_Final_Design_Spec.md
+📄 SI_Index_Gauge_SVG_Specs.md
+📄 SI_Index_Visual_Refinement_Brief.md
+📁 specs/
+📁 src/
+📁 tasks/
+📁 test/
+📁 tests/
+📄 test_bcm.py
+📄 test_budget_controller.py
+📄 test_ollama.py
+📁 tools/
+📄 topics.txt
+📁 types/
+📁 visual_drafts/
+📁 _agents/
+📁 _company/
+📁 _sessions/
