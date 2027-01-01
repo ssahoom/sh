@@ -1,0 +1,72 @@
+/* Clarity Beige & Chaos Red Palette */
+.si-index-gauge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: background-color 1s ease-in-out; /* 부드러운 상태 변화 애니메이션 */
+}
+
+/* Chaos State Styling (Red) */
+.si-index-gauge.chaos {
+    border: 3px solid #C0392B; /* Chaos Red border */
+    background-color: #FFF0F0; /* Light red background */
+}
+
+/* Clarity State Styling (Beige) */
+.si-index-gauge.clarity {
+    border: 3px solid #A0937E; /* Darker beige for stability */
+    background-color: #F9F5EE; /* Clarity Beige base */
+}
+
+.gauge-display {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    transition: background-color 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Elastic transition for visual impact */
+}
+
+.gauge-value {
+    font-size: 3.5em;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+}
+
+.gauge-value .label {
+    display: block;
+    font-size: 0.4em;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+.gauge-status {
+    text-align: center;
+    min-height: 40px;
+}
+
+.status-label {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #555;
+}
+
+.transition-indicator {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 0.9em;
+    color: #A0937E; /* Beige color for transition */
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
