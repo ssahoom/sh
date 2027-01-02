@@ -161,3 +161,4 @@ _Instagram 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2027-01-02] Writer가 확정한 3가지 카피(Emotional, Logical, Urgency)를 활용하여 Instagram A/B 테스트 캠페인(Variant A, B, C)을 즉시 배포하고, 최소 72시간 동안 실시간 데이터 수집 및 성과 모니터링을 시작하십시오. 캠페인 목표는 '저장률(Save Rate)'과 'CTA 클릭률(CTR)'의 극대화입니다. → 산출물 sessions/2027-01-02T00-37/instagram.md
 - [2027-01-02] 최근 실행된 Instagram A/B 테스트 캠페인(Variant A, B, C)의 실시간 성과 지표(저장률 및 CTA 클릭률)를 추출하고, 핵심 KPI 달성 여부를 중심으로 상세 분석 보고서를 작성하십시오. → 산출물 sessions/2027-01-02T01-07/instagram.md
 - [2027-01-02] 최근 72시간 동안 실행된 Instagram A/B 테스트 캠페인(Variant A, B, C)의 실시간 성과 지표(저장률, CTA 클릭률)를 추출하고, 어떤 카피와 비주얼 조합이 '정량적 통제감'을 가장 잘 전달했는지 핵심 KPI 달성 여부 및 인사이트를 중심으로 상세 분석 보고서를 작성하십시오. → 산출물 sessions/2027-01-02T01-37/instagram.md
+- [2027-01-02] Writer가 확정한 최종 카피와 후크를 기반으로 Instagram A/B 테스트 캠페인(Variant A, B, C)을 즉시 배포하고, 최소 72시간 동안 실시간 데이터 수집 및 성과 모니터링을 시작하십시오. 캠페인 목표는 '저장률(Save Rate)'과 'CTA 클릭률(CTR)'의 극대화입니다. → 산출물 sessions/2027-01-02T04-22/instagram.md
