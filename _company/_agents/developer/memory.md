@@ -507,3 +507,4 @@ _코다리 에이전트만 읽고 쓰는 개인 노트. 학습·교훈·자주 �
 - [2027-01-01] Designer가 승인한 'SI Index Gauge 컴포넌트 최종 개발 승인 브리프'를 참조하여, 예산 시뮬레이터의 핵심 API 스펙(Input/Output Schema, 데이터 타입, 99%/0.01% 값 처리 로직 포함)을 작성하고, 최소 기능 구현을 위한 초기 백엔드 코드 구조(FastAPI)를 설계하십시오. → 산출물 sessions/2027-01-01T21-22/developer.md
 - [2027-01-01] Secretary가 보고한 최우선 작업(MVP 핵심 기능 개발)을 기반으로, FastAPI 백엔드에서 구현된 `calculate_si_index` 함수의 성능 검증 루프(P95 응답 시간 300ms 이하)를 철저히 재검토하고, Designer가 승인한 최종 UI/UX 스펙과의 API 통합 준비 상태를 최종적으로 검증하십시오. → 산출물 sessions/2027-01-01T22-37/developer.md
 - [2027-01-02] MVP의 현재 데이터 아키텍처 및 API 엔드포인트를 검토하여, 마케팅에서 약속한 'SI Index' 또는 이에 준하는 정량적 통제 지표를 99%의 정밀도로 계산하고 시각화할 수 있는지 기술적으로 검증하고 보고서를 작성하십시오. → 산출물 sessions/2027-01-02T03-07/developer.md
+- [2027-01-02] SI Index API 명세를 기반으로 예산 시뮬레이터 MVP의 핵심 기능(Input/Output, 데이터 처리 로직)을 구현하고, 99% 정밀도 및 P95 응답 시간 300ms를 만족하는 자기 검증 루프(Self-Validation Loop)를 포함하여 코드를 작성하십시오. → 산출물 sessions/2027-01-02T03-22/developer.md
