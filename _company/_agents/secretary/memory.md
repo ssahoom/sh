@@ -223,3 +223,4 @@ _이전 전체 기록(원본 294.6KB)은 `_archive/2026-12-14/secretary_memory_f
 - [2027-01-02] 모든 에이전트의 최근 활동, 완료된 산출물, 미해결된 태스크(Backlog) 목록을 취합하여 상세한 작업 요약 보고서를 작성하십시오. 특히 24시간 내에 반복되거나 지연되고 있는 태스크를 식별하십시오. → 산출물 sessions/2027-01-02T07-22/secretary.md
 - [2027-01-02] 모든 에이전트(youtube, instagram, designer, developer, business, writer, researcher)의 최근 활동 로그와 현재 진행 중인 핵심 목표(MVP, 3천만원 매출)를 종합적으로 요약하고, 현재 프로젝트 진행 상황 중 가장 높은 '병목 현상(Bottleneck)' 또는 '다음 단계 트리거(Next Stage Trigger)'가 필요한 지점을 보고하십시오. → 산출물 sessions/2027-01-02T08-52/secretary.md
 - [2027-01-02] 최근 24시간 동안 모든 에이전트의 활동 로그와 진행 중인 미완료 핵심 과제를 요약한 데일리 브리핑을 작성하십시오. 특히 회사 공동 목표(월 매출 3천만원, MVP 조속 런칭) 달성에 가장 근접한 지표들을 강조하십시오. → 산출물 sessions/2027-01-02T09-22/secretary.md
+- [2027-01-02] 최근 24시간 동안의 모든 에이전트 활동(YouTube, Instagram, Designer, Developer 등)을 요약하고, 핵심 목표 달성 관점에서 현재 가장 우선순위가 높은 단일 작업을 선정하여 CEO에게 보고 브리핑을 작성하십시오. → 산출물 sessions/2027-01-02T10-22/secretary.md
